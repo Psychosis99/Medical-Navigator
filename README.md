@@ -1,4 +1,4 @@
-# Medical Navigator — Android MVP
+# Medical Navigator — Android app and web app
 
 <p align="center">
   <img src="docs/screenshots/logo.jpg" width="150" alt="Doers and Thinkers" /><br />
@@ -29,8 +29,12 @@ Medical Navigator collapses those four into one flow. It does **not** diagnose,
 prescribe, or replace a doctor. It does the navigation — the part that currently
 costs patients money and time purely through lack of information.
 
-**Download:** [`dist/MedicalNavigator-v1.2.0.apk`](dist/MedicalNavigator-v1.2.0.apk)
-— ~140 KB, Android 7.0+ (API 24), installable and shareable over WhatsApp.
+It ships two ways, with the same features, screens, data and languages:
+
+| | |
+|---|---|
+| **Android app** | [`dist/MedicalNavigator-v1.2.0.apk`](dist/MedicalNavigator-v1.2.0.apk) — ~140 KB, Android 7.0+ (API 24), installable and shareable over WhatsApp. Offline, data stays on the phone. Documented below. |
+| **Web app** | [`web/`](web/) — React, Node.js/Express and SQLite. Runs in any browser; a patient's records live under their account and follow them between devices. See **[web/README.md](web/README.md)**. |
 
 > **This is a pilot/demo build.** Every doctor, hospital, lab, insurer and policy
 > clause in it is **fictional sample data**, clearly labelled as such inside the
@@ -334,7 +338,16 @@ tools/
   signer/ApkTool.java          apksig-based signer + verifier
   test/                        seed parser, bridge test double, UI smoke test
 dist/MedicalNavigator-v1.2.0.apk
+web/                           the web app (React + Node/Express + SQLite) - see web/README.md
+  client/                      React screens, generated strings, the shared stylesheet
+  server/                      API, auth, sqlite3 data layer, seed generated from SeedData.java
+  tests/e2e.mjs                full patient journey in headless Chromium
+docs/screenshots/              Android screenshots; web/ holds the web app's
 ```
+
+`SeedData.java` and `assets/www/js/i18n.js` are the single source of truth for
+both apps: `cd web && npm run sync` regenerates the web copies, and the web
+test suite fails if they drift.
 
 ---
 

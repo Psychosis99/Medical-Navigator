@@ -17,3 +17,9 @@ build/
 .vscode/
 *.iml
 .DS_Store
+
+# web app
+node_modules/
+web/client/dist/
+web/server/data/
+web/test-results/

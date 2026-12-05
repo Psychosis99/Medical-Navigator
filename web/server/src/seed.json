@@ -1,0 +1,1612 @@
+{
+  "version": 1,
+  "HOSPITALS": [
+    {
+      "id": "h_tvm",
+      "name": "Teesta Valley Multispeciality",
+      "city": "Siliguri",
+      "area": "Sevoke Road",
+      "type": "private",
+      "address": "3rd Mile, Sevoke Road, Siliguri 734001",
+      "phone": "03532500101",
+      "distance_km": 3.2,
+      "beds": 180,
+      "cashless": "ins_sanjeevani,ins_bharatsure,ins_mediraksha",
+      "rating": 4.1,
+      "rating_count": 612,
+      "abdm": 1,
+      "emergency": 1
+    },
+    {
+      "id": "h_nbc",
+      "name": "North Bengal Care Hospital",
+      "city": "Siliguri",
+      "area": "Matigara",
+      "type": "private",
+      "address": "NH-31, Matigara, Siliguri 734010",
+      "phone": "03532500202",
+      "distance_km": 7.8,
+      "beds": 240,
+      "cashless": "ins_sanjeevani,ins_mediraksha,ins_arogyafirst",
+      "rating": 3.8,
+      "rating_count": 489,
+      "abdm": 1,
+      "emergency": 1
+    },
+    {
+      "id": "h_sjd",
+      "name": "Sadar Jilla District Hospital",
+      "city": "Siliguri",
+      "area": "Hospital Road",
+      "type": "govt",
+      "address": "Hospital Road, Siliguri 734001",
+      "phone": "03532500303",
+      "distance_km": 2.1,
+      "beds": 320,
+      "cashless": "scheme_pmjay,scheme_swasthya",
+      "rating": 3.4,
+      "rating_count": 208,
+      "abdm": 1,
+      "emergency": 1
+    },
+    {
+      "id": "h_hmt",
+      "name": "Himalayan Mission Trust Hospital",
+      "city": "Siliguri",
+      "area": "Pradhan Nagar",
+      "type": "trust",
+      "address": "Pradhan Nagar, Siliguri 734003",
+      "phone": "03532500404",
+      "distance_km": 4.6,
+      "beds": 90,
+      "cashless": "ins_bharatsure,scheme_swasthya",
+      "rating": 4.3,
+      "rating_count": 338,
+      "abdm": 0,
+      "emergency": 1
+    },
+    {
+      "id": "h_kmc",
+      "name": "Kalighat Medical Centre",
+      "city": "Kolkata",
+      "area": "Kalighat",
+      "type": "private",
+      "address": "Sadananda Road, Kalighat, Kolkata 700026",
+      "phone": "03324500505",
+      "distance_km": 5.4,
+      "beds": 300,
+      "cashless": "ins_sanjeevani,ins_bharatsure,ins_mediraksha,ins_arogyafirst",
+      "rating": 4.2,
+      "rating_count": 1284,
+      "abdm": 1,
+      "emergency": 1
+    },
+    {
+      "id": "h_srt",
+      "name": "Salt Lake Renal & Diabetes Institute",
+      "city": "Kolkata",
+      "area": "Salt Lake",
+      "type": "private",
+      "address": "Sector V, Salt Lake, Kolkata 700091",
+      "phone": "03324500606",
+      "distance_km": 11.2,
+      "beds": 160,
+      "cashless": "ins_sanjeevani,ins_mediraksha",
+      "rating": 4.4,
+      "rating_count": 902,
+      "abdm": 1,
+      "emergency": 0
+    },
+    {
+      "id": "h_bgh",
+      "name": "Bidhan General Hospital",
+      "city": "Kolkata",
+      "area": "Beleghata",
+      "type": "govt",
+      "address": "Beleghata Main Road, Kolkata 700010",
+      "phone": "03324500707",
+      "distance_km": 6.9,
+      "beds": 500,
+      "cashless": "scheme_pmjay,scheme_swasthya",
+      "rating": 3.3,
+      "rating_count": 771,
+      "abdm": 1,
+      "emergency": 1
+    },
+    {
+      "id": "h_jpg",
+      "name": "Jalpaiguri Sadar Care Centre",
+      "city": "Jalpaiguri",
+      "area": "Sadar",
+      "type": "private",
+      "address": "Station Road, Jalpaiguri 735101",
+      "phone": "03561500808",
+      "distance_km": 1.8,
+      "beds": 75,
+      "cashless": "ins_bharatsure,ins_arogyafirst,scheme_swasthya",
+      "rating": 3.9,
+      "rating_count": 174,
+      "abdm": 0,
+      "emergency": 1
+    },
+    {
+      "id": "h_dgp",
+      "name": "Durgapur Steel Belt Hospital",
+      "city": "Durgapur",
+      "area": "City Centre",
+      "type": "private",
+      "address": "City Centre, Durgapur 713216",
+      "phone": "03432500909",
+      "distance_km": 3.7,
+      "beds": 210,
+      "cashless": "ins_sanjeevani,ins_mediraksha,scheme_pmjay",
+      "rating": 4,
+      "rating_count": 523,
+      "abdm": 1,
+      "emergency": 1
+    },
+    {
+      "id": "h_ccu",
+      "name": "Coochbehar Community Hospital",
+      "city": "Cooch Behar",
+      "area": "Sagardighi",
+      "type": "trust",
+      "address": "Sagardighi, Cooch Behar 736101",
+      "phone": "03582501010",
+      "distance_km": 2.4,
+      "beds": 60,
+      "cashless": "scheme_swasthya,ins_arogyafirst",
+      "rating": 3.7,
+      "rating_count": 96,
+      "abdm": 0,
+      "emergency": 0
+    }
+  ],
+  "DOCTORS": [
+    {
+      "id": "d_001",
+      "name": "Dr. Ananya Basu",
+      "specialty": "Endocrinology",
+      "qualification": "MBBS, MD (Medicine), DM (Endocrinology)",
+      "exp_years": 14,
+      "city": "Siliguri",
+      "hospital_id": "h_tvm",
+      "languages": "Bengali,Hindi,English",
+      "opd_fee_min": 450,
+      "opd_fee_max": 700,
+      "tele_fee": 150,
+      "rating": 4.2,
+      "rating_count": 186,
+      "insurers": "ins_sanjeevani,ins_bharatsure",
+      "next_slot": "Tomorrow 10:30 AM",
+      "govt_scheme": 0,
+      "bio": "Type-2 diabetes, thyroid and PCOS care. Runs a weekly diabetic foot clinic."
+    },
+    {
+      "id": "d_002",
+      "name": "Dr. Rajib Sarkar",
+      "specialty": "Endocrinology",
+      "qualification": "MBBS, MD, DNB (Endocrinology)",
+      "exp_years": 9,
+      "city": "Siliguri",
+      "hospital_id": "h_nbc",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 500,
+      "opd_fee_max": 650,
+      "tele_fee": 120,
+      "rating": 3.9,
+      "rating_count": 97,
+      "insurers": "ins_sanjeevani,ins_mediraksha,ins_arogyafirst",
+      "next_slot": "Today 6:00 PM",
+      "govt_scheme": 0,
+      "bio": "Diabetes reversal counselling and insulin titration for working adults."
+    },
+    {
+      "id": "d_003",
+      "name": "Dr. Meenakshi Rai",
+      "specialty": "Endocrinology",
+      "qualification": "MBBS, MD (Medicine)",
+      "exp_years": 6,
+      "city": "Siliguri",
+      "hospital_id": "h_sjd",
+      "languages": "Nepali,Hindi,Bengali",
+      "opd_fee_min": 10,
+      "opd_fee_max": 50,
+      "tele_fee": 0,
+      "rating": 3.6,
+      "rating_count": 64,
+      "insurers": "scheme_pmjay,scheme_swasthya",
+      "next_slot": "Wed 9:00 AM",
+      "govt_scheme": 1,
+      "bio": "District hospital OPD. Lowest-cost verified option for chronic diabetes follow-up."
+    },
+    {
+      "id": "d_004",
+      "name": "Dr. Subhankar Dutta",
+      "specialty": "General Medicine",
+      "qualification": "MBBS, MD (General Medicine)",
+      "exp_years": 11,
+      "city": "Siliguri",
+      "hospital_id": "h_tvm",
+      "languages": "Bengali,Hindi,English",
+      "opd_fee_min": 350,
+      "opd_fee_max": 500,
+      "tele_fee": 100,
+      "rating": 4,
+      "rating_count": 241,
+      "insurers": "ins_sanjeevani,ins_bharatsure,ins_mediraksha",
+      "next_slot": "Today 5:15 PM",
+      "govt_scheme": 0,
+      "bio": "First-contact physician for fever, BP and diabetes screening."
+    },
+    {
+      "id": "d_005",
+      "name": "Dr. Farhan Ahmed",
+      "specialty": "General Medicine",
+      "qualification": "MBBS, DNB (Family Medicine)",
+      "exp_years": 8,
+      "city": "Siliguri",
+      "hospital_id": "h_hmt",
+      "languages": "Hindi,Urdu,Bengali",
+      "opd_fee_min": 200,
+      "opd_fee_max": 300,
+      "tele_fee": 80,
+      "rating": 4.3,
+      "rating_count": 158,
+      "insurers": "ins_bharatsure,scheme_swasthya",
+      "next_slot": "Tomorrow 11:00 AM",
+      "govt_scheme": 1,
+      "bio": "Trust-hospital OPD with subsidised follow-ups."
+    },
+    {
+      "id": "d_006",
+      "name": "Dr. Piyali Ghosh",
+      "specialty": "Cardiology",
+      "qualification": "MBBS, MD, DM (Cardiology)",
+      "exp_years": 16,
+      "city": "Siliguri",
+      "hospital_id": "h_nbc",
+      "languages": "Bengali,English",
+      "opd_fee_min": 700,
+      "opd_fee_max": 1000,
+      "tele_fee": 250,
+      "rating": 4.5,
+      "rating_count": 312,
+      "insurers": "ins_sanjeevani,ins_mediraksha",
+      "next_slot": "Fri 12:00 PM",
+      "govt_scheme": 0,
+      "bio": "Interventional cardiology; post-MI and heart-failure follow-up."
+    },
+    {
+      "id": "d_007",
+      "name": "Dr. Nirmal Chettri",
+      "specialty": "Orthopaedics",
+      "qualification": "MBBS, MS (Orthopaedics)",
+      "exp_years": 12,
+      "city": "Siliguri",
+      "hospital_id": "h_tvm",
+      "languages": "Nepali,Hindi,Bengali",
+      "opd_fee_min": 500,
+      "opd_fee_max": 700,
+      "tele_fee": 150,
+      "rating": 4.1,
+      "rating_count": 203,
+      "insurers": "ins_sanjeevani,ins_arogyafirst",
+      "next_slot": "Today 7:00 PM",
+      "govt_scheme": 0,
+      "bio": "Knee and shoulder injuries, geriatric fracture care."
+    },
+    {
+      "id": "d_008",
+      "name": "Dr. Sharmila Paul",
+      "specialty": "Obstetrics & Gynaecology",
+      "qualification": "MBBS, MS (Obs & Gynae)",
+      "exp_years": 13,
+      "city": "Siliguri",
+      "hospital_id": "h_hmt",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 400,
+      "opd_fee_max": 600,
+      "tele_fee": 120,
+      "rating": 4.4,
+      "rating_count": 287,
+      "insurers": "ins_bharatsure,ins_mediraksha,scheme_swasthya",
+      "next_slot": "Tomorrow 9:30 AM",
+      "govt_scheme": 1,
+      "bio": "Antenatal care, PCOS, high-risk pregnancy counselling."
+    },
+    {
+      "id": "d_009",
+      "name": "Dr. Arindam Saha",
+      "specialty": "Paediatrics",
+      "qualification": "MBBS, MD (Paediatrics)",
+      "exp_years": 10,
+      "city": "Siliguri",
+      "hospital_id": "h_nbc",
+      "languages": "Bengali,Hindi,English",
+      "opd_fee_min": 400,
+      "opd_fee_max": 550,
+      "tele_fee": 120,
+      "rating": 4.2,
+      "rating_count": 219,
+      "insurers": "ins_sanjeevani,ins_bharatsure",
+      "next_slot": "Today 4:00 PM",
+      "govt_scheme": 0,
+      "bio": "Newborn follow-up, immunisation, childhood asthma."
+    },
+    {
+      "id": "d_010",
+      "name": "Dr. Kaushik Roy",
+      "specialty": "Nephrology",
+      "qualification": "MBBS, MD, DM (Nephrology)",
+      "exp_years": 15,
+      "city": "Siliguri",
+      "hospital_id": "h_nbc",
+      "languages": "Bengali,English,Hindi",
+      "opd_fee_min": 700,
+      "opd_fee_max": 900,
+      "tele_fee": 250,
+      "rating": 4.3,
+      "rating_count": 142,
+      "insurers": "ins_sanjeevani,ins_mediraksha",
+      "next_slot": "Sat 11:00 AM",
+      "govt_scheme": 0,
+      "bio": "Diabetic kidney disease and dialysis planning."
+    },
+    {
+      "id": "d_011",
+      "name": "Dr. Tanushree Mitra",
+      "specialty": "Dermatology",
+      "qualification": "MBBS, MD (Dermatology)",
+      "exp_years": 7,
+      "city": "Siliguri",
+      "hospital_id": "h_tvm",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 450,
+      "opd_fee_max": 600,
+      "tele_fee": 130,
+      "rating": 4,
+      "rating_count": 176,
+      "insurers": "ins_sanjeevani,ins_arogyafirst",
+      "next_slot": "Today 6:30 PM",
+      "govt_scheme": 0,
+      "bio": "Chronic skin infection, acne, diabetic skin care."
+    },
+    {
+      "id": "d_012",
+      "name": "Dr. Pradip Barman",
+      "specialty": "Ophthalmology",
+      "qualification": "MBBS, MS (Ophthalmology)",
+      "exp_years": 18,
+      "city": "Siliguri",
+      "hospital_id": "h_hmt",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 300,
+      "opd_fee_max": 450,
+      "tele_fee": 100,
+      "rating": 4.5,
+      "rating_count": 264,
+      "insurers": "ins_bharatsure,scheme_pmjay,scheme_swasthya",
+      "next_slot": "Tomorrow 8:30 AM",
+      "govt_scheme": 1,
+      "bio": "Cataract surgery and diabetic retinopathy screening camps."
+    },
+    {
+      "id": "d_013",
+      "name": "Dr. Ritu Agarwal",
+      "specialty": "Psychiatry",
+      "qualification": "MBBS, MD (Psychiatry)",
+      "exp_years": 9,
+      "city": "Siliguri",
+      "hospital_id": "h_tvm",
+      "languages": "Hindi,Bengali,English",
+      "opd_fee_min": 600,
+      "opd_fee_max": 800,
+      "tele_fee": 200,
+      "rating": 4.1,
+      "rating_count": 88,
+      "insurers": "ins_sanjeevani,ins_mediraksha",
+      "next_slot": "Thu 3:00 PM",
+      "govt_scheme": 0,
+      "bio": "Anxiety, depression, chronic-illness counselling."
+    },
+    {
+      "id": "d_014",
+      "name": "Dr. Sanjay Oraon",
+      "specialty": "Pulmonology",
+      "qualification": "MBBS, MD (Pulmonary Medicine)",
+      "exp_years": 11,
+      "city": "Siliguri",
+      "hospital_id": "h_nbc",
+      "languages": "Hindi,Bengali",
+      "opd_fee_min": 550,
+      "opd_fee_max": 750,
+      "tele_fee": 180,
+      "rating": 3.8,
+      "rating_count": 121,
+      "insurers": "ins_mediraksha,ins_arogyafirst",
+      "next_slot": "Fri 5:00 PM",
+      "govt_scheme": 0,
+      "bio": "COPD, asthma and TB follow-up care."
+    },
+    {
+      "id": "d_015",
+      "name": "Dr. Soumitra Bhattacharya",
+      "specialty": "Endocrinology",
+      "qualification": "MBBS, MD, DM (Endocrinology)",
+      "exp_years": 20,
+      "city": "Kolkata",
+      "hospital_id": "h_srt",
+      "languages": "Bengali,English,Hindi",
+      "opd_fee_min": 900,
+      "opd_fee_max": 1200,
+      "tele_fee": 300,
+      "rating": 4.6,
+      "rating_count": 1043,
+      "insurers": "ins_sanjeevani,ins_mediraksha",
+      "next_slot": "Mon 11:00 AM",
+      "govt_scheme": 0,
+      "bio": "Complex diabetes, insulin pumps, thyroid cancer follow-up."
+    },
+    {
+      "id": "d_016",
+      "name": "Dr. Nandita Sen",
+      "specialty": "Endocrinology",
+      "qualification": "MBBS, MD (Medicine), DNB (Endo)",
+      "exp_years": 10,
+      "city": "Kolkata",
+      "hospital_id": "h_kmc",
+      "languages": "Bengali,Hindi,English",
+      "opd_fee_min": 700,
+      "opd_fee_max": 900,
+      "tele_fee": 220,
+      "rating": 4.3,
+      "rating_count": 418,
+      "insurers": "ins_sanjeevani,ins_bharatsure,ins_arogyafirst",
+      "next_slot": "Today 7:30 PM",
+      "govt_scheme": 0,
+      "bio": "Gestational diabetes and adolescent endocrine care."
+    },
+    {
+      "id": "d_017",
+      "name": "Dr. Imran Khan",
+      "specialty": "General Medicine",
+      "qualification": "MBBS, MD (General Medicine)",
+      "exp_years": 12,
+      "city": "Kolkata",
+      "hospital_id": "h_bgh",
+      "languages": "Hindi,Bengali,Urdu",
+      "opd_fee_min": 10,
+      "opd_fee_max": 40,
+      "tele_fee": 0,
+      "rating": 3.5,
+      "rating_count": 332,
+      "insurers": "scheme_pmjay,scheme_swasthya",
+      "next_slot": "Tue 9:00 AM",
+      "govt_scheme": 1,
+      "bio": "Government OPD; free chronic-disease medicines where stocked."
+    },
+    {
+      "id": "d_018",
+      "name": "Dr. Debolina Roy",
+      "specialty": "Cardiology",
+      "qualification": "MBBS, MD, DM (Cardiology)",
+      "exp_years": 14,
+      "city": "Kolkata",
+      "hospital_id": "h_kmc",
+      "languages": "Bengali,English",
+      "opd_fee_min": 1000,
+      "opd_fee_max": 1400,
+      "tele_fee": 350,
+      "rating": 4.4,
+      "rating_count": 766,
+      "insurers": "ins_sanjeevani,ins_mediraksha,ins_bharatsure",
+      "next_slot": "Wed 1:00 PM",
+      "govt_scheme": 0,
+      "bio": "Preventive cardiology and hypertension clinics."
+    },
+    {
+      "id": "d_019",
+      "name": "Dr. Sujoy Naskar",
+      "specialty": "Nephrology",
+      "qualification": "MBBS, MD, DM (Nephrology)",
+      "exp_years": 17,
+      "city": "Kolkata",
+      "hospital_id": "h_srt",
+      "languages": "Bengali,Hindi,English",
+      "opd_fee_min": 900,
+      "opd_fee_max": 1100,
+      "tele_fee": 300,
+      "rating": 4.5,
+      "rating_count": 388,
+      "insurers": "ins_sanjeevani,ins_mediraksha",
+      "next_slot": "Thu 10:00 AM",
+      "govt_scheme": 0,
+      "bio": "CKD staging, transplant work-up."
+    },
+    {
+      "id": "d_020",
+      "name": "Dr. Poulomi Das",
+      "specialty": "Obstetrics & Gynaecology",
+      "qualification": "MBBS, MS (Obs & Gynae), FMAS",
+      "exp_years": 11,
+      "city": "Kolkata",
+      "hospital_id": "h_kmc",
+      "languages": "Bengali,English,Hindi",
+      "opd_fee_min": 800,
+      "opd_fee_max": 1000,
+      "tele_fee": 250,
+      "rating": 4.2,
+      "rating_count": 517,
+      "insurers": "ins_sanjeevani,ins_arogyafirst",
+      "next_slot": "Tomorrow 12:30 PM",
+      "govt_scheme": 0,
+      "bio": "Laparoscopic gynae surgery, infertility counselling."
+    },
+    {
+      "id": "d_021",
+      "name": "Dr. Bikash Mondal",
+      "specialty": "Orthopaedics",
+      "qualification": "MBBS, MS (Orthopaedics)",
+      "exp_years": 9,
+      "city": "Durgapur",
+      "hospital_id": "h_dgp",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 450,
+      "opd_fee_max": 600,
+      "tele_fee": 140,
+      "rating": 3.9,
+      "rating_count": 164,
+      "insurers": "ins_sanjeevani,ins_mediraksha,scheme_pmjay",
+      "next_slot": "Today 5:45 PM",
+      "govt_scheme": 1,
+      "bio": "Industrial injury and joint replacement follow-up."
+    },
+    {
+      "id": "d_022",
+      "name": "Dr. Anju Lama",
+      "specialty": "General Medicine",
+      "qualification": "MBBS",
+      "exp_years": 5,
+      "city": "Jalpaiguri",
+      "hospital_id": "h_jpg",
+      "languages": "Nepali,Hindi,Bengali",
+      "opd_fee_min": 150,
+      "opd_fee_max": 250,
+      "tele_fee": 60,
+      "rating": 3.7,
+      "rating_count": 58,
+      "insurers": "ins_arogyafirst,scheme_swasthya",
+      "next_slot": "Today 3:30 PM",
+      "govt_scheme": 1,
+      "bio": "Everyday illnesses and chronic-disease refills."
+    },
+    {
+      "id": "d_023",
+      "name": "Dr. Hiranmoy Deb",
+      "specialty": "Endocrinology",
+      "qualification": "MBBS, MD (Medicine), Fellowship Diabetology",
+      "exp_years": 8,
+      "city": "Jalpaiguri",
+      "hospital_id": "h_jpg",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 300,
+      "opd_fee_max": 450,
+      "tele_fee": 110,
+      "rating": 3.8,
+      "rating_count": 71,
+      "insurers": "ins_bharatsure,ins_arogyafirst,scheme_swasthya",
+      "next_slot": "Sat 10:00 AM",
+      "govt_scheme": 1,
+      "bio": "Nearest diabetes specialist for Jalpaiguri and Dhupguri belt."
+    },
+    {
+      "id": "d_024",
+      "name": "Dr. Moitreyee Kar",
+      "specialty": "Paediatrics",
+      "qualification": "MBBS, DCH",
+      "exp_years": 6,
+      "city": "Durgapur",
+      "hospital_id": "h_dgp",
+      "languages": "Bengali,Hindi",
+      "opd_fee_min": 300,
+      "opd_fee_max": 400,
+      "tele_fee": 100,
+      "rating": 4,
+      "rating_count": 132,
+      "insurers": "ins_mediraksha,scheme_pmjay",
+      "next_slot": "Tomorrow 10:00 AM",
+      "govt_scheme": 1,
+      "bio": "Child nutrition and growth monitoring."
+    },
+    {
+      "id": "d_025",
+      "name": "Dr. Gopal Singha",
+      "specialty": "ENT",
+      "qualification": "MBBS, MS (ENT)",
+      "exp_years": 13,
+      "city": "Siliguri",
+      "hospital_id": "h_tvm",
+      "languages": "Bengali,Hindi,Nepali",
+      "opd_fee_min": 450,
+      "opd_fee_max": 600,
+      "tele_fee": 140,
+      "rating": 4,
+      "rating_count": 148,
+      "insurers": "ins_sanjeevani,ins_bharatsure",
+      "next_slot": "Thu 6:00 PM",
+      "govt_scheme": 0,
+      "bio": "Chronic ear discharge, sinus and hearing assessment."
+    },
+    {
+      "id": "d_026",
+      "name": "Dr. Nazia Rahman",
+      "specialty": "Gastroenterology",
+      "qualification": "MBBS, MD, DM (Gastroenterology)",
+      "exp_years": 12,
+      "city": "Kolkata",
+      "hospital_id": "h_kmc",
+      "languages": "Bengali,Hindi,English",
+      "opd_fee_min": 900,
+      "opd_fee_max": 1200,
+      "tele_fee": 300,
+      "rating": 4.3,
+      "rating_count": 402,
+      "insurers": "ins_sanjeevani,ins_mediraksha",
+      "next_slot": "Fri 11:30 AM",
+      "govt_scheme": 0,
+      "bio": "Liver disease, acidity and IBS management."
+    }
+  ],
+  "TESTS": [
+    {
+      "code": "hba1c",
+      "name": "HbA1c (3-month sugar average)",
+      "typical_min": 350,
+      "typical_max": 700,
+      "fasting": 0,
+      "note": "Shows average blood sugar over ~3 months."
+    },
+    {
+      "code": "fbs",
+      "name": "Fasting blood sugar (FBS)",
+      "typical_min": 60,
+      "typical_max": 150,
+      "fasting": 1,
+      "note": "8-12 hours fasting needed."
+    },
+    {
+      "code": "ppbs",
+      "name": "Post-prandial blood sugar (PPBS)",
+      "typical_min": 60,
+      "typical_max": 150,
+      "fasting": 0,
+      "note": "Taken 2 hours after a meal."
+    },
+    {
+      "code": "lipid",
+      "name": "Lipid profile",
+      "typical_min": 400,
+      "typical_max": 900,
+      "fasting": 1,
+      "note": "Cholesterol and triglycerides."
+    },
+    {
+      "code": "kft",
+      "name": "Kidney function test (KFT)",
+      "typical_min": 400,
+      "typical_max": 800,
+      "fasting": 0,
+      "note": "Urea, creatinine, electrolytes."
+    },
+    {
+      "code": "lft",
+      "name": "Liver function test (LFT)",
+      "typical_min": 400,
+      "typical_max": 850,
+      "fasting": 0,
+      "note": "Checks liver enzymes."
+    },
+    {
+      "code": "tsh",
+      "name": "Thyroid profile (TSH/T3/T4)",
+      "typical_min": 350,
+      "typical_max": 750,
+      "fasting": 0,
+      "note": "Screens thyroid disorders."
+    },
+    {
+      "code": "urine_micro",
+      "name": "Urine microalbumin",
+      "typical_min": 350,
+      "typical_max": 600,
+      "fasting": 0,
+      "note": "Early kidney damage in diabetes."
+    },
+    {
+      "code": "cbc",
+      "name": "Complete blood count (CBC)",
+      "typical_min": 200,
+      "typical_max": 450,
+      "fasting": 0,
+      "note": "Infection and anaemia screen."
+    },
+    {
+      "code": "ecg",
+      "name": "ECG",
+      "typical_min": 150,
+      "typical_max": 400,
+      "fasting": 0,
+      "note": "Basic heart rhythm test."
+    },
+    {
+      "code": "echo",
+      "name": "Echocardiography",
+      "typical_min": 1200,
+      "typical_max": 2500,
+      "fasting": 0,
+      "note": "Heart pumping function."
+    },
+    {
+      "code": "xray_chest",
+      "name": "Chest X-ray",
+      "typical_min": 250,
+      "typical_max": 500,
+      "fasting": 0,
+      "note": "Lung and heart shadow."
+    },
+    {
+      "code": "usg_abdomen",
+      "name": "Ultrasound whole abdomen",
+      "typical_min": 800,
+      "typical_max": 1600,
+      "fasting": 1,
+      "note": "Liver, kidney, uterus imaging."
+    },
+    {
+      "code": "vit_d",
+      "name": "Vitamin D (25-OH)",
+      "typical_min": 900,
+      "typical_max": 1800,
+      "fasting": 0,
+      "note": "Often advised with bone pain."
+    },
+    {
+      "code": "fundus",
+      "name": "Retina / fundus examination",
+      "typical_min": 200,
+      "typical_max": 500,
+      "fasting": 0,
+      "note": "Diabetic eye screening."
+    },
+    {
+      "code": "hb_sugar_pack",
+      "name": "Diabetes basic package",
+      "typical_min": 900,
+      "typical_max": 1800,
+      "fasting": 1,
+      "note": "Bundled FBS + PPBS + HbA1c + lipid."
+    }
+  ],
+  "LABS": [
+    {
+      "id": "l_ne",
+      "name": "North East Diagnostics",
+      "city": "Siliguri",
+      "discount": 20,
+      "home_collection": 1,
+      "rating": 4.1,
+      "phone": "03532511101",
+      "nabl": 1
+    },
+    {
+      "id": "l_tv",
+      "name": "Teesta Path Lab",
+      "city": "Siliguri",
+      "discount": 15,
+      "home_collection": 1,
+      "rating": 3.9,
+      "phone": "03532511102",
+      "nabl": 1
+    },
+    {
+      "id": "l_hm",
+      "name": "Himalayan Mission Lab",
+      "city": "Siliguri",
+      "discount": 30,
+      "home_collection": 0,
+      "rating": 4.2,
+      "phone": "03532511103",
+      "nabl": 0
+    },
+    {
+      "id": "l_kc",
+      "name": "Kolkata City Diagnostics",
+      "city": "Kolkata",
+      "discount": 18,
+      "home_collection": 1,
+      "rating": 4,
+      "phone": "03324511104",
+      "nabl": 1
+    },
+    {
+      "id": "l_sl",
+      "name": "Salt Lake Reference Lab",
+      "city": "Kolkata",
+      "discount": 12,
+      "home_collection": 1,
+      "rating": 4.4,
+      "phone": "03324511105",
+      "nabl": 1
+    },
+    {
+      "id": "l_jp",
+      "name": "Jalpaiguri Health Lab",
+      "city": "Jalpaiguri",
+      "discount": 25,
+      "home_collection": 0,
+      "rating": 3.6,
+      "phone": "03561511106",
+      "nabl": 0
+    },
+    {
+      "id": "l_dg",
+      "name": "Durgapur Medipoint Lab",
+      "city": "Durgapur",
+      "discount": 22,
+      "home_collection": 1,
+      "rating": 3.8,
+      "phone": "03432511107",
+      "nabl": 1
+    }
+  ],
+  "LAB_TESTS": [
+    {
+      "lab_id": "l_ne",
+      "test_code": "hba1c",
+      "price": 420
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "fbs",
+      "price": 70
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "ppbs",
+      "price": 70
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "lipid",
+      "price": 520
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "kft",
+      "price": 540
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "urine_micro",
+      "price": 390
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "tsh",
+      "price": 430
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "cbc",
+      "price": 240
+    },
+    {
+      "lab_id": "l_ne",
+      "test_code": "hb_sugar_pack",
+      "price": 1050
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "hba1c",
+      "price": 480
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "fbs",
+      "price": 80
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "ppbs",
+      "price": 80
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "lipid",
+      "price": 560
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "kft",
+      "price": 610
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "cbc",
+      "price": 260
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "hb_sugar_pack",
+      "price": 1240
+    },
+    {
+      "lab_id": "l_tv",
+      "test_code": "usg_abdomen",
+      "price": 1100
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "hba1c",
+      "price": 380
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "fbs",
+      "price": 60
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "ppbs",
+      "price": 60
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "lipid",
+      "price": 450
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "kft",
+      "price": 480
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "cbc",
+      "price": 200
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "hb_sugar_pack",
+      "price": 940
+    },
+    {
+      "lab_id": "l_hm",
+      "test_code": "fundus",
+      "price": 220
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "hba1c",
+      "price": 550
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "lipid",
+      "price": 680
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "kft",
+      "price": 700
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "lft",
+      "price": 720
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "echo",
+      "price": 1800
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "cbc",
+      "price": 300
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "hb_sugar_pack",
+      "price": 1500
+    },
+    {
+      "lab_id": "l_kc",
+      "test_code": "usg_abdomen",
+      "price": 1300
+    },
+    {
+      "lab_id": "l_sl",
+      "test_code": "hba1c",
+      "price": 600
+    },
+    {
+      "lab_id": "l_sl",
+      "test_code": "lipid",
+      "price": 750
+    },
+    {
+      "lab_id": "l_sl",
+      "test_code": "kft",
+      "price": 780
+    },
+    {
+      "lab_id": "l_sl",
+      "test_code": "vit_d",
+      "price": 1400
+    },
+    {
+      "lab_id": "l_sl",
+      "test_code": "tsh",
+      "price": 650
+    },
+    {
+      "lab_id": "l_jp",
+      "test_code": "hba1c",
+      "price": 450
+    },
+    {
+      "lab_id": "l_jp",
+      "test_code": "fbs",
+      "price": 75
+    },
+    {
+      "lab_id": "l_jp",
+      "test_code": "lipid",
+      "price": 540
+    },
+    {
+      "lab_id": "l_jp",
+      "test_code": "kft",
+      "price": 560
+    },
+    {
+      "lab_id": "l_jp",
+      "test_code": "cbc",
+      "price": 230
+    },
+    {
+      "lab_id": "l_dg",
+      "test_code": "hba1c",
+      "price": 470
+    },
+    {
+      "lab_id": "l_dg",
+      "test_code": "lipid",
+      "price": 580
+    },
+    {
+      "lab_id": "l_dg",
+      "test_code": "kft",
+      "price": 590
+    },
+    {
+      "lab_id": "l_dg",
+      "test_code": "ecg",
+      "price": 250
+    },
+    {
+      "lab_id": "l_dg",
+      "test_code": "cbc",
+      "price": 250
+    }
+  ],
+  "INSURERS": [
+    {
+      "id": "ins_sanjeevani",
+      "name": "Sanjeevani Health Insurance",
+      "kind": "insurer",
+      "tpa": "MediAssist-style TPA",
+      "helpline": "1800-000-0011",
+      "note": "Cashless at network hospitals with pre-authorisation."
+    },
+    {
+      "id": "ins_bharatsure",
+      "name": "Bharat Sure General",
+      "kind": "insurer",
+      "tpa": "In-house claims desk",
+      "helpline": "1800-000-0022",
+      "note": "Cashless plus reimbursement within 30 days of discharge."
+    },
+    {
+      "id": "ins_mediraksha",
+      "name": "MediRaksha Family Floater",
+      "kind": "insurer",
+      "tpa": "Paramount-style TPA",
+      "helpline": "1800-000-0033",
+      "note": "Family floater; room-rent capped by plan tier."
+    },
+    {
+      "id": "ins_arogyafirst",
+      "name": "ArogyaFirst Micro Cover",
+      "kind": "insurer",
+      "tpa": "Regional TPA",
+      "helpline": "1800-000-0044",
+      "note": "Low-premium micro cover popular in semi-urban belts."
+    },
+    {
+      "id": "scheme_pmjay",
+      "name": "Ayushman Bharat PM-JAY (govt scheme)",
+      "kind": "scheme",
+      "tpa": "State Health Agency",
+      "helpline": "14555",
+      "note": "Free treatment up to the scheme limit at empanelled hospitals for eligible families."
+    },
+    {
+      "id": "scheme_swasthya",
+      "name": "Swasthya Sathi (West Bengal, govt scheme)",
+      "kind": "scheme",
+      "tpa": "State Health Agency",
+      "helpline": "18003455384",
+      "note": "Smart-card based cashless cover at empanelled hospitals in West Bengal."
+    }
+  ],
+  "POLICY_CLAUSES": [
+    {
+      "insurer_id": "ins_sanjeevani",
+      "plan": "Silver",
+      "kind": "covered",
+      "heading": "In-patient hospitalisation",
+      "body": "Room, nursing, surgeon, ICU and medicine charges are covered when the patient is admitted for more than 24 hours at a network or non-network hospital, up to the sum insured."
+    },
+    {
+      "insurer_id": "ins_sanjeevani",
+      "plan": "Silver",
+      "kind": "covered",
+      "heading": "Day-care procedures",
+      "body": "Listed day-care procedures such as cataract surgery and dialysis are covered even without a 24-hour stay."
+    },
+    {
+      "insurer_id": "ins_sanjeevani",
+      "plan": "Silver",
+      "kind": "limit",
+      "heading": "Room rent cap",
+      "body": "Room rent is payable up to 1% of sum insured per day. Choosing a costlier room can proportionately reduce the whole claim."
+    },
+    {
+      "insurer_id": "ins_sanjeevani",
+      "plan": "Silver",
+      "kind": "waiting",
+      "heading": "Pre-existing disease waiting period",
+      "body": "Diabetes, hypertension and other declared pre-existing conditions are covered after 36 months of continuous cover."
+    },
+    {
+      "insurer_id": "ins_sanjeevani",
+      "plan": "Silver",
+      "kind": "excluded",
+      "heading": "OPD consultation and routine tests",
+      "body": "Doctor visits, lab tests and medicines taken without hospitalisation are not payable under this plan."
+    },
+    {
+      "insurer_id": "ins_sanjeevani",
+      "plan": "Silver",
+      "kind": "process",
+      "heading": "Cashless pre-authorisation",
+      "body": "At a network hospital, the insurance desk must send the pre-auth form to the TPA at least 48 hours before a planned admission, or within 24 hours of an emergency admission."
+    },
+    {
+      "insurer_id": "ins_bharatsure",
+      "plan": "Standard",
+      "kind": "covered",
+      "heading": "Pre and post hospitalisation",
+      "body": "Expenses 30 days before and 60 days after admission are covered if related to the same hospitalisation."
+    },
+    {
+      "insurer_id": "ins_bharatsure",
+      "plan": "Standard",
+      "kind": "waiting",
+      "heading": "Initial waiting period",
+      "body": "Except accidents, no claim is payable in the first 30 days of the first policy year."
+    },
+    {
+      "insurer_id": "ins_bharatsure",
+      "plan": "Standard",
+      "kind": "excluded",
+      "heading": "Non-medical consumables",
+      "body": "Gloves, syringes, administrative and registration charges are not payable and are billed to the patient."
+    },
+    {
+      "insurer_id": "ins_bharatsure",
+      "plan": "Standard",
+      "kind": "process",
+      "heading": "Reimbursement claim",
+      "body": "If the hospital is outside the network, pay the bill and submit discharge summary, original bills, investigation reports and the claim form within 30 days of discharge."
+    },
+    {
+      "insurer_id": "ins_mediraksha",
+      "plan": "Family Floater",
+      "kind": "covered",
+      "heading": "Maternity benefit",
+      "body": "Delivery is covered after 24 months of continuous cover, with a per-delivery sub-limit."
+    },
+    {
+      "insurer_id": "ins_mediraksha",
+      "plan": "Family Floater",
+      "kind": "limit",
+      "heading": "Sub-limit on cataract",
+      "body": "Cataract surgery is payable up to a fixed amount per eye irrespective of the actual bill."
+    },
+    {
+      "insurer_id": "ins_mediraksha",
+      "plan": "Family Floater",
+      "kind": "waiting",
+      "heading": "Specific disease waiting",
+      "body": "Hernia, piles, cataract and joint replacement are covered after 24 months."
+    },
+    {
+      "insurer_id": "ins_mediraksha",
+      "plan": "Family Floater",
+      "kind": "process",
+      "heading": "Portability",
+      "body": "Waiting periods already served can be carried over if the policy is ported at least 45 days before renewal."
+    },
+    {
+      "insurer_id": "ins_arogyafirst",
+      "plan": "Micro",
+      "kind": "covered",
+      "heading": "Fixed-benefit hospitalisation",
+      "body": "A fixed daily cash amount is paid for each night of admission, regardless of the actual bill."
+    },
+    {
+      "insurer_id": "ins_arogyafirst",
+      "plan": "Micro",
+      "kind": "excluded",
+      "heading": "Diagnostics-only admission",
+      "body": "Admission purely for investigation without active treatment is not payable."
+    },
+    {
+      "insurer_id": "ins_arogyafirst",
+      "plan": "Micro",
+      "kind": "process",
+      "heading": "Intimation window",
+      "body": "The insurer must be informed within 24 hours of admission by phone or app, otherwise the claim can be reduced."
+    },
+    {
+      "insurer_id": "scheme_pmjay",
+      "plan": "PM-JAY",
+      "kind": "covered",
+      "heading": "Empanelled hospital package",
+      "body": "Treatment follows fixed package rates at empanelled hospitals and is cashless for eligible families; the hospital cannot charge extra for package items."
+    },
+    {
+      "insurer_id": "scheme_pmjay",
+      "plan": "PM-JAY",
+      "kind": "process",
+      "heading": "Eligibility and card",
+      "body": "Carry the Ayushman card or verify eligibility at the hospital Ayushman Mitra desk with a ration card and Aadhaar."
+    },
+    {
+      "insurer_id": "scheme_swasthya",
+      "plan": "Swasthya Sathi",
+      "kind": "covered",
+      "heading": "Family cover",
+      "body": "Cashless secondary and tertiary care at empanelled hospitals in the state, with the card issued in the name of the eldest woman of the family."
+    },
+    {
+      "insurer_id": "scheme_swasthya",
+      "plan": "Swasthya Sathi",
+      "kind": "process",
+      "heading": "At the hospital",
+      "body": "Show the smart card at the Swasthya Sathi help desk before admission; the hospital raises the pre-auth on the state portal."
+    }
+  ],
+  "CONDITIONS": [
+    {
+      "id": "c_diabetes",
+      "label": "High blood sugar / diabetes",
+      "specialty": "Endocrinology",
+      "tests": "hba1c,fbs,ppbs,lipid,kft,urine_micro",
+      "red_flags": "Fruity breath with drowsiness, vomiting, or sugar above 400 mg/dL — go to an emergency room now.",
+      "keywords": "sugar,diabetes,diabetic,madhumeha,thirst,urination,weight loss,hba1c"
+    },
+    {
+      "id": "c_thyroid",
+      "label": "Thyroid problem",
+      "specialty": "Endocrinology",
+      "tests": "tsh,cbc,lipid",
+      "red_flags": "Severe neck swelling with breathing difficulty needs emergency care.",
+      "keywords": "thyroid,goitre,neck swelling,weight gain,hair fall,tsh"
+    },
+    {
+      "id": "c_bp",
+      "label": "High blood pressure",
+      "specialty": "General Medicine",
+      "tests": "kft,lipid,ecg,cbc",
+      "red_flags": "Chest pain, sudden weakness on one side or vision loss — emergency.",
+      "keywords": "bp,pressure,hypertension,headache,giddiness"
+    },
+    {
+      "id": "c_chest",
+      "label": "Chest pain or breathlessness",
+      "specialty": "Cardiology",
+      "tests": "ecg,echo,lipid,cbc",
+      "red_flags": "Crushing chest pain, sweating or pain spreading to the arm or jaw — call an ambulance immediately.",
+      "keywords": "chest pain,heart,palpitation,breathless,attack"
+    },
+    {
+      "id": "c_kidney",
+      "label": "Swelling, urine or kidney problem",
+      "specialty": "Nephrology",
+      "tests": "kft,urine_micro,usg_abdomen,cbc",
+      "red_flags": "No urine output for a day, or breathlessness with swelling — emergency.",
+      "keywords": "kidney,swelling,urine,creatinine,dialysis,foamy"
+    },
+    {
+      "id": "c_fever",
+      "label": "Fever, cough or infection",
+      "specialty": "General Medicine",
+      "tests": "cbc,xray_chest",
+      "red_flags": "Fever above 103F with confusion, fits or blue lips — emergency.",
+      "keywords": "fever,cough,cold,flu,body ache,typhoid,dengue"
+    },
+    {
+      "id": "c_stomach",
+      "label": "Stomach pain or acidity",
+      "specialty": "Gastroenterology",
+      "tests": "lft,usg_abdomen,cbc",
+      "red_flags": "Black stools, vomiting blood or rigid abdomen — emergency.",
+      "keywords": "stomach,acidity,gas,liver,jaundice,loose motion,vomiting"
+    },
+    {
+      "id": "c_joint",
+      "label": "Joint or back pain",
+      "specialty": "Orthopaedics",
+      "tests": "cbc,vit_d,xray_chest",
+      "red_flags": "Loss of bladder control or sudden leg weakness with back pain — emergency.",
+      "keywords": "joint,knee,back,pain,fracture,arthritis,cervical"
+    },
+    {
+      "id": "c_pregnancy",
+      "label": "Pregnancy care",
+      "specialty": "Obstetrics & Gynaecology",
+      "tests": "cbc,tsh,usg_abdomen,fbs",
+      "red_flags": "Bleeding, severe abdominal pain or reduced baby movement — go to the labour room now.",
+      "keywords": "pregnant,pregnancy,antenatal,delivery,period,pcos,irregular"
+    },
+    {
+      "id": "c_child",
+      "label": "Child illness",
+      "specialty": "Paediatrics",
+      "tests": "cbc,xray_chest",
+      "red_flags": "Refusing feeds, fits, or chest drawing-in while breathing — emergency.",
+      "keywords": "child,baby,infant,vaccination,growth,kid"
+    },
+    {
+      "id": "c_skin",
+      "label": "Skin problem",
+      "specialty": "Dermatology",
+      "tests": "cbc,fbs",
+      "red_flags": "Rapidly spreading painful skin with fever — emergency.",
+      "keywords": "skin,rash,itching,acne,fungal,hair"
+    },
+    {
+      "id": "c_eye",
+      "label": "Eye problem",
+      "specialty": "Ophthalmology",
+      "tests": "fundus,fbs",
+      "red_flags": "Sudden vision loss or eye injury — emergency.",
+      "keywords": "eye,vision,cataract,blurred,retina"
+    },
+    {
+      "id": "c_breath",
+      "label": "Asthma, COPD or long cough",
+      "specialty": "Pulmonology",
+      "tests": "xray_chest,cbc",
+      "red_flags": "Unable to speak full sentences, blue lips — emergency.",
+      "keywords": "asthma,copd,wheezing,tb,cough,smoking"
+    },
+    {
+      "id": "c_mental",
+      "label": "Stress, sleep or mood problem",
+      "specialty": "Psychiatry",
+      "tests": "tsh,cbc,vit_d",
+      "red_flags": "Thoughts of self-harm — call a helpline or go to the nearest hospital now.",
+      "keywords": "stress,depression,anxiety,sleep,tension,mood"
+    },
+    {
+      "id": "c_ent",
+      "label": "Ear, nose or throat problem",
+      "specialty": "ENT",
+      "tests": "cbc",
+      "red_flags": "Severe bleeding from nose or ear with injury — emergency.",
+      "keywords": "ear,nose,throat,hearing,sinus,tonsil"
+    },
+    {
+      "id": "c_checkup",
+      "label": "General health check-up",
+      "specialty": "General Medicine",
+      "tests": "cbc,fbs,lipid,kft,lft,tsh",
+      "red_flags": "-",
+      "keywords": "checkup,screening,annual,healthy,master health"
+    }
+  ],
+  "CHAT_RULES": [
+    {
+      "specialty": "*",
+      "keywords": "emergency,severe,unconscious,bleeding,chest pain",
+      "reply": "This sounds like it may need emergency care rather than a chat. Please go to the nearest hospital with an emergency unit, or use the Emergency button on the home screen."
+    },
+    {
+      "specialty": "Endocrinology",
+      "keywords": "sugar,hba1c,fasting,insulin",
+      "reply": "Please share your last fasting and post-meal sugar readings, and your HbA1c if done in the last 3 months. If HbA1c is above 8%, we usually review the medicine dose rather than just the diet."
+    },
+    {
+      "specialty": "Endocrinology",
+      "keywords": "diet,food,eat,rice",
+      "reply": "Keep the plate simple: half vegetables, a quarter protein (dal, egg, fish), a quarter rice or roti. Two small portions of rice a day is fine — timing and portion matter more than fully avoiding it."
+    },
+    {
+      "specialty": "Endocrinology",
+      "keywords": "test,report",
+      "reply": "Basic follow-up is HbA1c, fasting and post-meal sugar, lipid profile, kidney function and urine microalbumin once a year. The Cost estimate screen shows the partner-lab price for that set."
+    },
+    {
+      "specialty": "Cardiology",
+      "keywords": "bp,pressure,palpitation",
+      "reply": "Please note your BP twice a day for a week, sitting and rested, and bring the readings. Carry your old ECG if you have one."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "fever,cough,cold",
+      "reply": "If fever has crossed 3 days, a CBC and a check for dengue or typhoid is usually advised. Keep a temperature log and stay on oral fluids meanwhile."
+    },
+    {
+      "specialty": "Obstetrics & Gynaecology",
+      "keywords": "period,pcos,irregular",
+      "reply": "Please note the last three period dates and any weight change. A thyroid profile and a pelvic ultrasound are the usual first tests."
+    },
+    {
+      "specialty": "Paediatrics",
+      "keywords": "child,baby,feed,fever",
+      "reply": "Please share the child's weight, age and temperature, and whether feeding is normal. Reduced feeding or drowsiness needs an in-person visit the same day."
+    },
+    {
+      "specialty": "Nephrology",
+      "keywords": "creatinine,kidney,swelling",
+      "reply": "Please share your latest creatinine and urine report, and list every painkiller you take — many are hard on the kidneys."
+    },
+    {
+      "specialty": "*",
+      "keywords": "cost,fee,price,money",
+      "reply": "The Cost estimate screen gives the OPD plus test band for your city, and Insurance help shows whether the hospital is in your network. Ask me before any test if you want a cheaper equivalent."
+    },
+    {
+      "specialty": "*",
+      "keywords": "insurance,claim,cashless",
+      "reply": "For a planned admission, the hospital insurance desk should raise a cashless pre-authorisation at least 48 hours ahead. The Insurance help screen has the document checklist to carry."
+    },
+    {
+      "specialty": "*",
+      "keywords": "medicine,tablet,dose",
+      "reply": "I cannot change a prescription over chat without seeing your current records. Please upload or type your current medicines and I will review them at the consult."
+    },
+    {
+      "specialty": "*",
+      "keywords": "thanks,thank you,ok",
+      "reply": "Noted. If anything worsens before the visit, use the Emergency button or call the hospital directly."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "which doctor,which specialist,who should i see",
+      "reply": "Tell me the main problem, how long it has been going on, and your age. In most cases we start with a physician and only move to a specialist if the first set of tests points there - that usually saves one full consultation fee."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "second opinion,prescription,medicines",
+      "reply": "Please type each medicine with its dose and how long you have been taking it. I will flag anything duplicated, anything that clashes, and anything you could ask your doctor to justify."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "report,value,result",
+      "reply": "Type the test name and the value, with the lab's normal range if printed. I will tell you whether it needs action now, watching, or nothing at all."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "is this test needed,why this test,so many tests",
+      "reply": "Fair question to ask. Tell me what was advised and for what complaint, and I will say which ones change the treatment and which can wait."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "which hospital,where should i go,admission",
+      "reply": "I will weigh three things for you: distance, the likely bill, and whether your cover is accepted there. Tell me your city and what the admission is for."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "book an appointment,arrange a slot,book a test",
+      "reply": "I can arrange it. Tell me the doctor or test, the city, and roughly when suits you - morning, afternoon or evening - and I will confirm the slot and what to carry."
+    },
+    {
+      "specialty": "General Medicine",
+      "keywords": "claim,cashless,pre-auth,rejected,tpa",
+      "reply": "Send me the hospital name, your insurer and what stage you are at. If a claim was reduced or rejected, the reason letter matters most - type what it says."
+    }
+  ],
+  "CONSULTANTS": [
+    {
+      "id": "cn_lead",
+      "name": "Our Lead Consultant",
+      "role": "primary",
+      "title": "Medical Navigator Care Desk",
+      "qualification": "MBBS, MD (General Medicine)",
+      "specialty": "General Medicine",
+      "exp_years": 16,
+      "languages": "Bengali,Hindi,English",
+      "hours": "Mon-Sat, 8:00 AM - 9:00 PM",
+      "sla": "Replies within 30 minutes in working hours",
+      "fee_note": "First consult free. Follow-ups Rs 199.",
+      "rating": 4.7,
+      "rating_count": 1268,
+      "helps_with": "Which specialist you need,Second opinion on a prescription,Understanding a test report,Whether a test is really necessary,Which hospital to choose,Booking an appointment or lab test,Insurance and claim questions",
+      "bio": "Your first point of contact: a general physician with sixteen years in family practice across North Bengal, and a habit of asking what a test will change before ordering it.",
+      "email": "do3rs.and.th1nkers@gmail.com"
+    }
+  ],
+  "CONSULT_TOPICS": [
+    {
+      "id": "t_which",
+      "label": "Which doctor should I see?",
+      "role": "primary",
+      "hint": "Describe the problem; you get a specialty and a shortlist."
+    },
+    {
+      "id": "t_second",
+      "label": "Second opinion on my prescription",
+      "role": "primary",
+      "hint": "List the medicines and doses you were given."
+    },
+    {
+      "id": "t_report",
+      "label": "Help me understand my report",
+      "role": "primary",
+      "hint": "Type the values, or the test name and result."
+    },
+    {
+      "id": "t_needed",
+      "label": "Is this test really needed?",
+      "role": "primary",
+      "hint": "Tell us what was advised and why."
+    },
+    {
+      "id": "t_hospital",
+      "label": "Which hospital should I go to?",
+      "role": "primary",
+      "hint": "We weigh cost, distance and whether your cover works there."
+    },
+    {
+      "id": "t_everyday",
+      "label": "Everyday illness or medicine doubt",
+      "role": "primary",
+      "hint": "Fever, pain, stomach upset, dosage questions."
+    },
+    {
+      "id": "t_appoint",
+      "label": "Book an appointment or lab test",
+      "role": "primary",
+      "hint": "We arrange the slot and tell you what to carry."
+    },
+    {
+      "id": "t_claim",
+      "label": "Help with insurance or a claim",
+      "role": "primary",
+      "hint": "Pre-authorisation, documents, or a claim that stalled."
+    },
+    {
+      "id": "t_other",
+      "label": "Something else",
+      "role": "primary",
+      "hint": "Tell us in your own words."
+    }
+  ]
+}
