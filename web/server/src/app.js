@@ -24,6 +24,18 @@ const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res)).then(
   (body) => { if (!res.headersSent) res.json(body); },
   next);
 
+/**
+ * Environment variables are strings, and Express reads the string "1" as an IP
+ * address rather than "one proxy hop". Left as is, every visitor behind a host's
+ * proxy would share one address, and so one sign-in rate limit.
+ */
+function parseTrustProxy(value) {
+  if (/^\d+$/.test(value)) return Number(value);
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  return value;
+}
+
 export function createApp(db, options = {}) {
   const env = options.env || process.env;
   const production = env.NODE_ENV === 'production';
@@ -34,7 +46,7 @@ export function createApp(db, options = {}) {
 
   const app = express();
   app.disable('x-powered-by');
-  if (env.TRUST_PROXY) app.set('trust proxy', env.TRUST_PROXY);
+  if (env.TRUST_PROXY) app.set('trust proxy', parseTrustProxy(env.TRUST_PROXY));
 
   app.use(helmet({
     contentSecurityPolicy: {
@@ -54,6 +66,12 @@ export function createApp(db, options = {}) {
       }
     },
     crossOriginEmbedderPolicy: false
+  }));
+
+  // For the hosting platform: healthy means the database answers, not just HTTP.
+  app.get('/api/health', h(async () => {
+    await db.get('SELECT 1 AS up');
+    return { ok: true };
   }));
 
   app.use('/api', express.json({ limit: '32kb' }));

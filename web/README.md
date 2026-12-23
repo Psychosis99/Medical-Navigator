@@ -41,6 +41,31 @@ NODE_ENV=production DEMO_OTP=true npm start      # http://localhost:3001
 Drop `DEMO_OTP=true` once a real SMS gateway is wired in (see below); without
 it, a production server refuses to issue sign-in codes rather than show them.
 
+### Host it live
+
+The app is one long-running Node process with a database file, so the host must
+offer a **persistent disk**. Vercel and Netlify do not fit, and free plans that
+wipe the disk lose every account on restart.
+
+`render.yaml` in the repository root sets everything up on [Render](https://render.com):
+
+1. Sign in to Render with GitHub and give it access to this repository.
+2. **New -> Blueprint**, pick the repository and its branch, then **Apply**.
+3. Open the `https://...onrender.com` address it gives you. HTTPS is included.
+4. Optional: add your own domain under **Settings -> Custom Domains**.
+
+Each push to that branch deploys again; the disk, and so the data, is kept. Run
+a single instance: the SQLite file cannot be shared between two.
+
+On any other host with a disk (a VPS, Railway, Fly.io), run
+`npm ci --include=dev && npm run build` then `npm start` in `web/`, with
+`NODE_ENV=production`, `TRUST_PROXY=1`, `DB_PATH` on the disk, and HTTPS in front.
+
+**Before real patients use it:** connect an SMS sender and remove `DEMO_OTP`,
+replace the sample doctors, hospitals and policies, have a clinician answer the
+consultant chat, set up off-site backups, and get advice on India's data
+protection law (DPDP Act), since this stores health information.
+
 ### Configuration
 
 | Variable | Default | Meaning |
@@ -157,7 +182,7 @@ npm test
 runs, in order:
 
 1. **Shared-data check** — the seed, strings and logo still match the Android sources.
-2. **API tests** (`server/test/`, Node's built-in runner, 26 tests) — the OTP flow including lockout and replay, session revocation, the CSRF origin check, demo OTP being off in production, result parity with the Android app for the same seed, isolation between two patients, ratings that reach everyone but cannot be stacked or misdirected, erase-account, and 24 parallel writes from 8 patients.
+2. **API tests** (`server/test/`, Node's built-in runner, 28 tests) — the OTP flow including lockout and replay, session revocation, the CSRF origin check, demo OTP being off in production, result parity with the Android app for the same seed, isolation between two patients, ratings that reach everyone but cannot be stacked or misdirected, erase-account, and 24 parallel writes from 8 patients.
 3. **End-to-end** (`tests/e2e.mjs`, 61 checks) — builds the client, starts the real server on a throwaway database, and drives it in headless Chromium through the whole patient journey, then as a second patient checks that nothing leaks between them and that ratings carry across. It fails on any console error and on **any failed API call it did not cause on purpose**. Screenshots land in `web/test-results/`.
 
 The end-to-end test needs Playwright's Chromium: `npx playwright install chromium`

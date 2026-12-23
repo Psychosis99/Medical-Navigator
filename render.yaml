@@ -1,0 +1,29 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repository.
+# Hosting steps and the go-live checklist are in web/README.md.
+services:
+  - type: web
+    name: medical-navigator
+    runtime: node
+    region: singapore          # Render's closest region to India
+    plan: starter              # disks need a paid plan; without one the data is wiped on restart
+    rootDir: web
+    # NODE_ENV=production makes npm skip dev packages, and Vite is one of them.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/mednav.db
+      - key: TRUST_PROXY
+        value: "1"
+      # DEMO ONLY: anyone can sign in as any number. Remove once SMS is connected.
+      - key: DEMO_OTP
+        value: "true"

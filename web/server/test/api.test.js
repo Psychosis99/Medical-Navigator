@@ -130,6 +130,30 @@ describe('sign-in', () => {
   });
 });
 
+describe('behind a hosting proxy', () => {
+  test('health check answers without a session', async () => {
+    const srv = await startServer();
+    try {
+      assert.deepEqual((await client(srv.base).get('/api/health')).body, { ok: true });
+    } finally {
+      await srv.close();
+    }
+  });
+
+  test('TRUST_PROXY=1 rate-limits each visitor separately, not all together', async () => {
+    const srv = await startServer({ NODE_ENV: 'test', TRUST_PROXY: '1', AUTH_RATE_LIMIT: '2' });
+    try {
+      const ask = async (ip) => (await client(srv.base).post('/api/auth/otp',
+        { phone: '9876543210' }, { 'x-forwarded-for': ip })).status;
+      assert.deepEqual([await ask('203.0.113.1'), await ask('203.0.113.1'), await ask('203.0.113.1')],
+        [200, 200, 429]);
+      assert.equal(await ask('203.0.113.2'), 200, 'a second visitor has their own allowance');
+    } finally {
+      await srv.close();
+    }
+  });
+});
+
 describe('demo OTP in production', () => {
   test('is off unless deliberately enabled', async () => {
     const srv = await startServer({ NODE_ENV: 'production' });
