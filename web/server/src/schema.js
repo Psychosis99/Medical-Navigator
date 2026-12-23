@@ -1,6 +1,11 @@
 /**
  * Schema and migrations, tracked with SQLite's `PRAGMA user_version`.
  *
+ * V1 was the clinic-directory app. V2 is the consultant-only app: it drops the
+ * directory (sample data) but deliberately leaves V1's patient tables - bookings,
+ * records, claims, ratings, events - in place and unused, because deleting what a
+ * patient typed is not a migration's call. They still go when an account is erased.
+ *
  * The reference tables mirror the Android app's DbHelper so both apps read the
  * same seed. What differs is that a server holds many patients, so every piece
  * of patient data carries a user_id and is deleted with its user.
@@ -9,9 +14,7 @@
  * those are wiped and re-inserted whenever the seed changes, and a booking must
  * survive that.
  */
-export const SCHEMA_VERSION = 1;
-
-const V1 = `
+export const V1 = `
 CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT);
 
 -- ---------- reference data (shipped, replaced when the seed changes) ----------
@@ -160,7 +163,31 @@ LEFT JOIN (SELECT target_id, SUM(stars) AS total, COUNT(*) AS n
   ON r.target_id = h.id;
 `;
 
-const MIGRATIONS = [V1];
+const V2 = `
+DROP VIEW IF EXISTS doctors_live;
+DROP VIEW IF EXISTS hospitals_live;
+DROP TABLE hospitals;
+DROP TABLE doctors;
+DROP TABLE tests;
+DROP TABLE labs;
+DROP TABLE lab_tests;
+DROP TABLE insurers;
+DROP TABLE policy_clauses;
+DROP TABLE conditions;
+DROP TABLE chat_rules;
+DROP TABLE consultants;
+DROP TABLE consult_topics;
+
+-- V1 answered patients from a rule table, signed as a doctor. Say so, so those
+-- never pass for something the consultant wrote. From here on, 'consultant'
+-- means a person typed it.
+UPDATE messages SET sender = 'automatic' WHERE sender = 'doctor';
+
+CREATE TABLE desk_sessions (
+  token_hash TEXT PRIMARY KEY, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+`;
+
+const MIGRATIONS = [V1, V2];
 
 /** Applies every migration newer than the database's user_version, in order. */
 export async function migrate(t) {

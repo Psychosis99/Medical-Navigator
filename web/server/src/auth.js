@@ -10,7 +10,7 @@
  */
 import crypto from 'node:crypto';
 
-import { HttpError } from './repo.js';
+import { HttpError } from './errors.js';
 
 export const SESSION_COOKIE = 'mednav_session';
 const SESSION_DAYS = 30;
@@ -139,4 +139,62 @@ export function sessionCookie(res, token, maxAgeMs, secure) {
 
 export function clearSessionCookie(res, secure) {
   res.clearCookie(SESSION_COOKIE, { httpOnly: true, sameSite: 'lax', secure, path: '/' });
+}
+
+// ---------------------------------------------------------------------------
+// the consultant's desk
+// ---------------------------------------------------------------------------
+
+export const DESK_COOKIE = 'mednav_desk';
+const DESK_HOURS = 12;
+const DESK_PASSWORD_MIN = 12;
+
+/** The desk stays shut unless DESK_PASSWORD is set and long enough to resist guessing. */
+export function deskConfigured(env = process.env) {
+  return String(env.DESK_PASSWORD || '').length >= DESK_PASSWORD_MIN;
+}
+
+export async function openDesk(db, password, env = process.env) {
+  if (!deskConfigured(env)) {
+    throw new HttpError(503, `The desk is closed: set DESK_PASSWORD (${DESK_PASSWORD_MIN}+ characters) on the server`);
+  }
+  const given = Buffer.from(sha256(String(password || '')), 'hex');
+  const wanted = Buffer.from(sha256(env.DESK_PASSWORD), 'hex');
+  if (!crypto.timingSafeEqual(given, wanted)) throw new HttpError(400, 'Wrong password');
+  const token = crypto.randomBytes(32).toString('base64url');
+  // Mixing the password in means changing it signs every desk session out.
+  await db.run('INSERT INTO desk_sessions (token_hash, created_at, expires_at) VALUES (?, ?, ?)',
+    [deskHash(token, env), Date.now(), Date.now() + DESK_HOURS * 3600000]);
+  return { token, maxAgeMs: DESK_HOURS * 3600000 };
+}
+
+const deskHash = (token, env) => sha256(`${token}:${env.DESK_PASSWORD}`);
+
+export function requireDesk(db, env = process.env) {
+  return async (req, _res, next) => {
+    try {
+      const token = readCookie(req, DESK_COOKIE);
+      const s = token && deskConfigured(env)
+        ? await db.get('SELECT expires_at FROM desk_sessions WHERE token_hash = ?', [deskHash(token, env)])
+        : null;
+      next(s && s.expires_at > Date.now() ? undefined : new HttpError(401, 'Please sign in to the desk'));
+    } catch (err) {
+      next(err);
+    }
+  };
+}
+
+export async function closeDesk(db, req, env = process.env) {
+  const token = readCookie(req, DESK_COOKIE);
+  if (token) await db.run('DELETE FROM desk_sessions WHERE token_hash = ?', [deskHash(token, env)]);
+}
+
+// Strict and scoped to the desk API: never sent from another site or with patient calls.
+const deskCookieOptions = (secure) => (
+  { httpOnly: true, sameSite: 'strict', secure, path: '/api/desk' });
+export function deskCookie(res, token, maxAge, secure) {
+  res.cookie(DESK_COOKIE, token, { ...deskCookieOptions(secure), maxAge });
+}
+export function clearDeskCookie(res, secure) {
+  res.clearCookie(DESK_COOKIE, deskCookieOptions(secure));
 }

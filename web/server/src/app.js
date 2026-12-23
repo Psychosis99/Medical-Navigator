@@ -1,9 +1,8 @@
 /**
  * The HTTP API, plus the built React client when one is present.
  *
- * Reference data (doctors, hospitals, labs, tests, insurers, the consultant) is
- * public: it is the same for everyone and contains nothing about patients.
- * Everything a patient creates sits behind a session.
+ *   /api/me/...    a patient's own profile and conversations (patient session)
+ *   /api/desk/...  every conversation, for the consultant (desk session)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +13,7 @@ import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 
 import * as auth from './auth.js';
+import { HttpError } from './errors.js';
 import * as repo from './repo.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -85,7 +85,7 @@ export function createApp(db, options = {}) {
     let host;
     try { host = new URL(origin).host; } catch { host = null; }
     if (host === req.headers.host || allowedOrigins.has(origin)) return next();
-    return next(new repo.HttpError(403, 'Cross-site request refused'));
+    return next(new HttpError(403, 'Cross-site request refused'));
   });
 
   app.use('/api', auth.loadUser(db));
@@ -114,65 +114,61 @@ export function createApp(db, options = {}) {
     return { ok: true };
   }));
 
-  app.get('/api/config', h(() => ({
-    ok: true, demoOtp: auth.demoOtpEnabled(env), version: options.version || 'dev'
+  app.get('/api/session', h(async (req) => ({
+    ...(await repo.getProfile(db, req.userId)), demoOtp: auth.demoOtpEnabled(env)
   })));
 
-  // ------------------------------------------------- public reference data
-  app.get('/api/bootstrap', h((req) => repo.bootstrap(db, req.userId)));
-  app.get('/api/doctors', h((req) => repo.searchDoctors(db, req.userId, req.query)));
-  app.get('/api/doctors/:id', h((req) => repo.doctor(db, req.userId, req.params.id)));
-  app.get('/api/hospitals', h((req) => repo.hospitals(db, req.userId, req.query)));
-  app.get('/api/labs', h((req) => repo.labs(db, req.query)));
-  app.get('/api/estimate', h((req) => repo.estimate(db, req.query)));
-  app.post('/api/triage', h((req) => repo.triage(db, req.userId, (req.body || {}).text)));
-  app.get('/api/consult', h((req) => repo.consultTeam(db, req.userId)));
-  app.get('/api/insurance/check', h((req) => repo.insuranceCheck(db, req.userId, req.query)));
-  app.get('/api/insurance/policy', h((req) => repo.policy(db, req.userId, req.query)));
-
-  // ------------------------------------------------------ patient data
+  // ------------------------------------------------------ the patient
   const me = express.Router();
   me.use(auth.requireUser);
+
+  const writeLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000,
+    limit: Number(env.MESSAGE_RATE_LIMIT) || 30,
+    keyGenerator: (req) => `user:${req.userId}`,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { ok: false, error: 'That is a lot of messages at once. Please wait a few minutes.' }
+  });
 
   me.get('/profile', h((req) => repo.getProfile(db, req.userId)));
   me.put('/profile', h((req) => repo.saveProfile(db, req.userId, req.body || {})));
 
-  me.get('/bookings', h((req) => repo.listBookings(db, req.userId)));
-  me.post('/bookings', h((req) => repo.createBooking(db, req.userId, req.body || {})));
-  me.patch('/bookings/:id', h((req) =>
-    repo.updateBooking(db, req.userId, req.params.id, (req.body || {}).status)));
-
-  me.get('/threads/:id/messages', h((req) => repo.threadMessages(db, req.userId, req.params.id)));
-  me.post('/threads/:id/messages', h((req) =>
-    repo.sendMessage(db, req.userId, req.params.id, (req.body || {}).body)));
-
-  me.get('/consult/requests', h((req) => repo.listConsultRequests(db, req.userId)));
-  me.post('/consult/requests', h((req) => repo.createConsultRequest(db, req.userId, req.body || {})));
-  me.patch('/consult/requests/:id', h((req) =>
-    repo.updateConsultRequest(db, req.userId, req.params.id, (req.body || {}).status)));
-
-  me.post('/ratings', h((req) => repo.rate(db, req.userId, req.body || {})));
-
-  me.get('/claims', h((req) => repo.listClaims(db, req.userId)));
-  me.post('/claims', h((req) => repo.saveClaim(db, req.userId, req.body || {})));
-
-  me.get('/records', h((req) => repo.listRecords(db, req.userId)));
-  me.post('/records', h((req) => repo.saveRecord(db, req.userId, req.body || {})));
-  me.delete('/records/:id', h((req) => repo.deleteRecord(db, req.userId, req.params.id)));
-
-  me.post('/events', h((req) =>
-    repo.logEvent(db, req.userId, (req.body || {}).name || 'event', (req.body || {}).props || '')));
-  me.get('/metrics', h((req) => repo.metrics(db, req.userId)));
+  me.get('/threads', h((req) => repo.listThreads(db, req.userId)));
+  me.post('/threads', writeLimiter, h((req) => repo.startThread(db, req.userId, req.body || {})));
+  me.get('/threads/:id', h((req) => repo.getThread(db, req.params.id, req.userId)));
+  me.post('/threads/:id/messages', writeLimiter, h((req) =>
+    repo.patientMessage(db, req.userId, req.params.id, (req.body || {}).body)));
 
   me.delete('/account', h(async (req, res) => {
     await repo.eraseAccount(db, req.userId);
     auth.clearSessionCookie(res, secureCookie);
     return { ok: true };
   }));
-
   app.use('/api/me', me);
 
-  app.use('/api', (_req, _res, next) => next(new repo.HttpError(404, 'No such endpoint')));
+  // ------------------------------------------------- the consultant's desk
+  const desk = express.Router();
+  desk.post('/login', authLimiter, h(async (req, res) => {
+    const s = await auth.openDesk(db, (req.body || {}).password, env);
+    auth.deskCookie(res, s.token, s.maxAgeMs, secureCookie);
+    return { ok: true };
+  }));
+  desk.post('/logout', h(async (req, res) => {
+    await auth.closeDesk(db, req, env);
+    auth.clearDeskCookie(res, secureCookie);
+    return { ok: true };
+  }));
+  desk.use(auth.requireDesk(db, env));
+  desk.get('/threads', h(() => repo.deskThreads(db)));
+  desk.get('/threads/:id', h((req) => repo.getThread(db, req.params.id)));
+  desk.post('/threads/:id/messages', h((req) =>
+    repo.consultantMessage(db, req.params.id, (req.body || {}).body)));
+  desk.patch('/threads/:id', h((req) =>
+    repo.setThreadStatus(db, req.params.id, (req.body || {}).status)));
+  app.use('/api/desk', desk);
+
+  app.use('/api', (_req, _res, next) => next(new HttpError(404, 'No such endpoint')));
 
   // ------------------------------------------------------- the client
   if (clientDir && fs.existsSync(path.join(clientDir, 'index.html'))) {

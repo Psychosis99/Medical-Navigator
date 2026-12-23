@@ -24,6 +24,10 @@ services:
         value: /var/data/mednav.db
       - key: TRUST_PROXY
         value: "1"
+      # Opens the consultant's desk at /desk. Render makes up a strong one; read it
+      # under Environment in the dashboard, or replace it with your own (12+ characters).
+      - key: DESK_PASSWORD
+        generateValue: true
       # DEMO ONLY: anyone can sign in as any number. Remove once SMS is connected.
       - key: DEMO_OTP
         value: "true"

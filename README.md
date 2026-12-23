@@ -29,12 +29,12 @@ Medical Navigator collapses those four into one flow. It does **not** diagnose,
 prescribe, or replace a doctor. It does the navigation — the part that currently
 costs patients money and time purely through lack of information.
 
-It ships two ways, with the same features, screens, data and languages:
+There is also a simpler web app that does one thing, connecting patients to the consultant:
 
 | | |
 |---|---|
 | **Android app** | [`dist/MedicalNavigator-v1.2.0.apk`](dist/MedicalNavigator-v1.2.0.apk) — ~140 KB, Android 7.0+ (API 24), installable and shareable over WhatsApp. Offline, data stays on the phone. Documented below. |
-| **Web app** | [`web/`](web/) — React, Node.js/Express and SQLite. Runs in any browser; a patient's records live under their account and follow them between devices. See **[web/README.md](web/README.md)**. |
+| **Web app** | [`web/`](web/) — React, Node.js/Express and SQLite. Message or email the consultant, a guide to doing it, and a desk where the consultant answers. No doctor search, costs or insurance. See **[web/README.md](web/README.md)**. |
 
 > **This is a pilot/demo build.** Every doctor, hospital, lab, insurer and policy
 > clause in it is **fictional sample data**, clearly labelled as such inside the
@@ -339,15 +339,13 @@ tools/
   test/                        seed parser, bridge test double, UI smoke test
 dist/MedicalNavigator-v1.2.0.apk
 web/                           the web app (React + Node/Express + SQLite) - see web/README.md
-  client/                      React screens, generated strings, the shared stylesheet
-  server/                      API, auth, sqlite3 data layer, seed generated from SeedData.java
-  tests/e2e.mjs                full patient journey in headless Chromium
+  client/                      patient pages, the consultant's desk, strings in three languages
+  server/                      API, sign-in, sqlite3 data layer
+  tests/e2e.mjs                patient and consultant journeys in headless Chromium
 docs/screenshots/              Android screenshots; web/ holds the web app's
 ```
 
-`SeedData.java` and `assets/www/js/i18n.js` are the single source of truth for
-both apps: `cd web && npm run sync` regenerates the web copies, and the web
-test suite fails if they drift.
+The two apps are separate: a change to one does not affect the other.
 
 ---
 

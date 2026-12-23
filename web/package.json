@@ -1,6 +1,6 @@
 {
   "name": "medical-navigator-web",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Medical Navigator as a web app: React client, Node/Express API, SQLite storage.",
   "workspaces": [
@@ -8,11 +8,10 @@
     "client"
   ],
   "scripts": {
-    "sync": "node scripts/sync-shared.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "npm run build -w client",
     "start": "npm start -w server",
-    "test": "node scripts/sync-shared.mjs --check && npm test -w server && npm run test:e2e",
+    "test": "npm test -w server && npm run test:e2e",
     "test:e2e": "npm run build && node tests/e2e.mjs"
   },
   "engines": {
