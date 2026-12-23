@@ -200,8 +200,10 @@ describe('hosting', () => {
 
   test('the desk stays shut without a long enough password', async () => {
     for (const DESK_PASSWORD of [undefined, '', 'short']) {
-      const srv = await startServer({ NODE_ENV: 'test', DESK_PASSWORD });
-      assert.equal((await client(srv.base).post('/api/desk/login', { password: DESK_PASSWORD })).status, 503);
+      const srv = await startServer({ NODE_ENV: 'production', DESK_PASSWORD });
+      const r = await client(srv.base).post('/api/desk/login', { password: DESK_PASSWORD });
+      assert.equal(r.status, 503);
+      assert.match(r.body.error, /DESK_PASSWORD/, 'says what to fix, in production too');
       await srv.close();
     }
   });

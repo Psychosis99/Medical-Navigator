@@ -184,7 +184,7 @@ export function createApp(db, options = {}) {
     if (status >= 500) console.error(err);
     res.status(status).json({
       ok: false,
-      error: status >= 500 && production ? 'Something went wrong' : (err.message || 'Error')
+      error: status >= 500 && production && !(err instanceof HttpError) ? 'Something went wrong' : (err.message || 'Error')
     });
   });
 
