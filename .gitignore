@@ -21,5 +21,7 @@ build/
 # web app
 node_modules/
 web/client/dist/
+web/client/dist-pages/
 web/server/data/
 web/test-results/
+web/test-results-pages/

@@ -126,3 +126,18 @@ export const STRINGS = {
   mail_subject: ['Question for the consultant', 'सलाहकार के लिए सवाल', 'পরামর্শদাতার জন্য প্রশ্ন'],
   mail_prompt: ['Write your question here. Attach any reports or prescriptions.', 'अपना सवाल यहाँ लिखें। रिपोर्ट या पर्ची साथ जोड़ें।', 'আপনার প্রশ্ন এখানে লিখুন। রিপোর্ট বা প্রেসক্রিপশন সঙ্গে দিন।']
 };
+
+/** Replacements for the email-only site, where there are no in-app messages. */
+export const EMAIL_ONLY_STRINGS = {
+  email_when: ['Attach your reports or prescriptions if you have them. The reply comes to your email.', 'रिपोर्ट या पर्ची हो तो साथ भेजें। जवाब आपके ईमेल पर आएगा।', 'রিপোর্ট বা প্রেসক্রিপশন থাকলে সঙ্গে দিন। উত্তর আপনার ইমেলে আসবে।'],
+  reach_intro: ['Write to us by email. You do not need an account.', 'हमें ईमेल लिखें। खाता बनाने की ज़रूरत नहीं।', 'আমাদের ইমেল লিখুন। অ্যাকাউন্ট লাগবে না।'],
+  step1_t: ['Open an email to us', 'हमें ईमेल लिखना शुरू करें', 'আমাদের ইমেল লেখা শুরু করুন'],
+  step1_b: ['Press “Send an email”. If nothing opens, copy our address and paste it into your email app.', '“ईमेल भेजें” दबाएँ। कुछ न खुले तो हमारा पता कॉपी करके अपने ईमेल ऐप में डालें।', '“ইমেল পাঠান” চাপুন। কিছু না খুললে আমাদের ঠিকানা কপি করে আপনার ইমেল অ্যাপে বসান।'],
+  step2_b: ['Include your age, what you feel, since when, the medicines you take, and any illness you already have. Attach reports or prescriptions.', 'अपनी उम्र, क्या महसूस हो रहा है, कब से, कौन-सी दवाएँ लेते हैं, और पहले से कोई बीमारी है तो वह भी लिखें। रिपोर्ट या पर्ची साथ जोड़ें।', 'আপনার বয়স, কী কষ্ট হচ্ছে, কতদিন ধরে, কী ওষুধ খান, আর আগে থেকে কোনো অসুখ থাকলে সেটাও লিখুন। রিপোর্ট বা প্রেসক্রিপশন সঙ্গে দিন।'],
+  step3_t: ['Watch your inbox', 'अपना इनबॉक्स देखते रहें', 'আপনার ইনবক্স দেখুন'],
+  step3_b: ['A person writes every reply, so it is not instant. Check your spam folder too.', 'हर जवाब एक व्यक्ति लिखता है, इसलिए वह तुरंत नहीं आता। स्पैम फ़ोल्डर भी देखें।', 'প্রতিটি উত্তর একজন মানুষ লেখেন, তাই সঙ্গে সঙ্গে আসে না। স্প্যাম ফোল্ডারও দেখুন।'],
+  step4_b: ['Reply to the same email, so the consultant can see everything said before.', 'उसी ईमेल का जवाब दें, ताकि सलाहकार पहले की सारी बातें देख सकें।', 'একই ইমেলের উত্তর দিন, যাতে পরামর্শদাতা আগের সব কথা দেখতে পান।'],
+  limit2: ['We cannot examine you by email, so we may ask you to see a doctor in person.', 'ईमेल से आपकी जाँच नहीं हो सकती, इसलिए हम आपको डॉक्टर से मिलने को कह सकते हैं।', 'ইমেলের মাধ্যমে আপনাকে পরীক্ষা করা যায় না, তাই আমরা আপনাকে সরাসরি ডাক্তার দেখাতে বলতে পারি।'],
+  copy_address: ['Copy our address', 'हमारा पता कॉपी करें', 'আমাদের ঠিকানা কপি করুন'],
+  copied: ['Copied', 'कॉपी हो गया', 'কপি হয়েছে']
+};

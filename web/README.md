@@ -69,7 +69,25 @@ NODE_ENV=production DEMO_OTP=true DESK_PASSWORD=choose-a-long-one npm start     
 Drop `DEMO_OTP=true` once a real SMS gateway is wired in (see below); without
 it, a production server refuses to issue sign-in codes rather than show them.
 
-### Host it live
+### The email-only site on GitHub Pages
+
+GitHub Pages is free but serves only fixed files, so it gets a smaller site from
+the same code: the home page, the guide and email, with no messages, sign-in or
+desk. It stores nothing about anyone.
+
+1. Once, by the repository owner: **Settings -> Pages -> Build and deployment ->
+   Source -> GitHub Actions**.
+2. Then **Actions -> Publish website -> Run workflow**. After that, every push that
+   changes the site publishes it (`.github/workflows/pages.yml`).
+
+The address is <https://psychosis99.github.io/Medical-Navigator/>. To build it
+yourself: `npm run build:pages`, which writes `client/dist-pages/`. `BASE_PATH`
+sets the folder it is served from (default `/Medical-Navigator`).
+
+Its wording differs where it would mention messages: see `EMAIL_ONLY_STRINGS` in
+`client/src/strings.js`.
+
+### Host the full app live
 
 The app is one long-running Node process with a database file, so the host must
 offer a **persistent disk**. Vercel and Netlify do not fit, and free plans that
@@ -182,7 +200,9 @@ npm test
 1. **API tests** (`server/test/`, 19): sign-in, lockout and replay, demo codes off in production, desk access, privacy between patients, conversations, account deletion, and upgrading a version 1 database.
 2. **End to end** (`tests/e2e.mjs`, 15 checks): the built app on a throwaway database in headless Chromium, as a patient and as the consultant, in all three languages and at 320 px wide. Screenshots land in `web/test-results/`.
 
-The second needs Playwright's Chromium: `npx playwright install chromium`.
+3. **The Pages site** (`tests/pages.mjs`, 9 checks): the email-only build, served from a subfolder as GitHub does it.
+
+The last two need Playwright's Chromium: `npx playwright install chromium`.
 
 ## Limitations
 

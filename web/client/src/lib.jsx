@@ -1,7 +1,13 @@
 /** API calls, app-wide state (session, language) and the few shared pieces of UI. */
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 
-import { LANGS, STRINGS } from './strings.js';
+import { EMAIL_ONLY } from './consultant.js';
+import { EMAIL_ONLY_STRINGS, LANGS, STRINGS as BASE } from './strings.js';
+
+const STRINGS = EMAIL_ONLY ? { ...BASE, ...EMAIL_ONLY_STRINGS } : BASE;
+
+/** A file from public/, wherever the site is mounted. */
+export const asset = (name) => import.meta.env.BASE_URL + name;
 
 export async function api(method, path, body) {
   let res;
@@ -37,7 +43,7 @@ const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 
 export function AppProvider({ children }) {
-  const [session, setSession] = useState(null); // { profile, demoOtp }
+  const [session, setSession] = useState(EMAIL_ONLY ? { profile: null } : null); // { profile, demoOtp }
   const [error, setError] = useState(null);
   const [lang, setLangState] = useState(() => {
     const saved = store.get('mednav_lang');
@@ -45,6 +51,7 @@ export function AppProvider({ children }) {
   });
 
   const load = useCallback(() => {
+    if (EMAIL_ONLY) return;
     setError(null);
     api('GET', '/session').then((s) => {
       setSession(s);

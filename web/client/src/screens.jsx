@@ -2,17 +2,29 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
-import { EMAIL, FACTS } from './consultant.js';
+import { EMAIL, EMAIL_ONLY, FACTS } from './consultant.js';
 import { api, Composer, Conversation, draft, ErrorNote, Field, T, useApp, useLive, when } from './lib.jsx';
 
 const TOPICS = ['doctor', 'report', 'medicine', 'cost', 'insurance', 'second', 'prepare', 'other'];
 
-function useMailto() {
+/** A ready-made draft; on the email-only site a topic goes in its subject. */
+export function useMailto() {
   const { t, profile } = useApp();
   const who = profile
     ? [profile.name, profile.age, profile.city, profile.phone && `+91 ${profile.phone}`].filter(Boolean).join(', ') : '';
   const body = `${t('mail_prompt')}\n\n\n${who}`.trimEnd();
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(t('mail_subject'))}&body=${encodeURIComponent(body)}`;
+  return mailtoFor(t('mail_subject'), body);
+}
+const mailtoFor = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/** Many people use webmail, where a mailto: link opens nothing. */
+function CopyAddress() {
+  const { t } = useApp();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(EMAIL); setCopied(true); } catch { window.prompt(t('copy_address'), EMAIL); }
+  };
+  return <button className="btn big second" onClick={copy} aria-live="polite">{copied ? t('copied') : t('copy_address')}</button>;
 }
 
 function Emergency() {
@@ -70,8 +82,12 @@ export function Home() {
           <h1><T k="hero_title" /></h1>
           <p className="lead">{t('hero_body')}</p>
           <div className="actions">
-            <Link className="btn big" to="/message">{t('send_message')}</Link>
-            <a className="more" href={mailto}>{t('send_email')}<Arrow /></a>
+            {EMAIL_ONLY ? <><a className="btn big" href={mailto}>{t('send_email')}</a><CopyAddress /></> : (
+              <>
+                <Link className="btn big" to="/message">{t('send_message')}</Link>
+                <a className="more" href={mailto}>{t('send_email')}<Arrow /></a>
+              </>
+            )}
           </div>
           <p className="by-email">{t('email_when')}<br /><span className="email">{EMAIL}</span></p>
         </div>
@@ -93,7 +109,13 @@ export function Home() {
       <section className="ask">
         <h2><T k="help_title" /></h2>
         <ul className="topics">
-          {TOPICS.map((k) => <li key={k}><Link to={`/message?topic=${k}`}>{t(`topic_${k}`)}<Arrow /></Link></li>)}
+          {TOPICS.map((k) => (
+            <li key={k}>
+              {EMAIL_ONLY
+                ? <a href={mailtoFor(t(`topic_${k}`), t('mail_prompt'))}>{t(`topic_${k}`)}<Arrow /></a>
+                : <Link to={`/message?topic=${k}`}>{t(`topic_${k}`)}<Arrow /></Link>}
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -172,8 +194,12 @@ export function Guide() {
       <h1>{t('nav_guide')}</h1>
       <Reach />
       <div className="actions center">
-        <Link className="btn" to="/message">{t('send_message')}</Link>
-        <a className="btn second" href={mailto}>{t('send_email')}</a>
+        {EMAIL_ONLY ? <><a className="btn big" href={mailto}>{t('send_email')}</a><CopyAddress /></> : (
+          <>
+            <Link className="btn" to="/message">{t('send_message')}</Link>
+            <a className="btn second" href={mailto}>{t('send_email')}</a>
+          </>
+        )}
       </div>
       <Gaps />
     </>
