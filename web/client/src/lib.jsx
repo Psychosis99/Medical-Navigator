@@ -74,7 +74,8 @@ export function AppProvider({ children }) {
         setLangState(code);
         if (profile) saveProfile({ lang: code }).catch(() => {});
       },
-      t: (key) => STRINGS[key][i],
+      t: (key) => STRINGS[key][i].replaceAll('*', ''),
+      raw: (key) => STRINGS[key][i],
       pick: (v) => (typeof v === 'string' ? v : v[lang] || v.en)
     };
   }, [session, error, load, lang]);
@@ -107,6 +108,12 @@ export function useLive(load, key, everyMs = 15000) {
     };
   }, [run, everyMs]);
   return { ...state, set, reload: run };
+}
+
+/** A title, with its *starred* words in the accent face. */
+export function T({ k }) {
+  const { raw } = useApp();
+  return raw(k).split('*').map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
 }
 
 export function ErrorNote({ error }) {

@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { EMAIL, FACTS } from './consultant.js';
-import { api, Composer, Conversation, draft, ErrorNote, Field, useApp, useLive, when } from './lib.jsx';
+import { api, Composer, Conversation, draft, ErrorNote, Field, T, useApp, useLive, when } from './lib.jsx';
 
-const TOPICS = ['doctor', 'report', 'medicine', 'second', 'prepare', 'other'];
+const TOPICS = ['doctor', 'report', 'medicine', 'cost', 'insurance', 'second', 'prepare', 'other'];
 
 function useMailto() {
   const { t, profile } = useApp();
@@ -55,6 +55,10 @@ function Status({ x }) {
   return <span className={`status ${k}`}>{t(`st_${k}`)}</span>;
 }
 
+const Arrow = () => (
+  <svg className="arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+);
+
 export function Home() {
   const { t, pick, profile } = useApp();
   const mailto = useMailto();
@@ -62,36 +66,42 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <h1>{t('hero_title')}</h1>
-        <p className="lead">{t('hero_body')}</p>
-        <div className="ways">
-          <div>
+        <div className="pitch">
+          <h1><T k="hero_title" /></h1>
+          <p className="lead">{t('hero_body')}</p>
+          <div className="actions">
             <Link className="btn big" to="/message">{t('send_message')}</Link>
-            <p>{t('message_when')}</p>
+            <a className="more" href={mailto}>{t('send_email')}<Arrow /></a>
           </div>
-          <div>
-            <a className="btn big second" href={mailto}>{t('send_email')}</a>
-            <p>{t('email_when')}<br /><span className="email">{EMAIL}</span></p>
+          <p className="by-email">{t('email_when')}<br /><span className="email">{EMAIL}</span></p>
+        </div>
+        <div className="art" aria-hidden="true">
+          <div className="chat">
+            <div className="mine said"><p className="who">{t('you')}</p><p>{t('hero_q')}</p></div>
+            <div className="theirs said"><p className="who">{t('consultant')}</p><p>{t('hero_a')}</p></div>
           </div>
         </div>
-        {facts.length ? (
-          <dl className="facts">
-            {facts.map(([k, v]) => <div key={k}><dt>{t(`fact_${k}`)}</dt><dd>{pick(v)}</dd></div>)}
-          </dl>
-        ) : null}
       </section>
+      {facts.length ? (
+        <dl className="facts">
+          {facts.map(([k, v]) => <div key={k}><dt>{t(`fact_${k}`)}</dt><dd>{pick(v)}</dd></div>)}
+        </dl>
+      ) : null}
 
       {profile ? <Recent /> : null}
 
-      <section>
-        <h2>{t('help_title')}</h2>
+      <section className="ask">
+        <h2><T k="help_title" /></h2>
         <ul className="topics">
-          {TOPICS.map((k) => <li key={k}><Link to={`/message?topic=${k}`}>{t(`topic_${k}`)}</Link></li>)}
+          {TOPICS.map((k) => <li key={k}><Link to={`/message?topic=${k}`}>{t(`topic_${k}`)}<Arrow /></Link></li>)}
         </ul>
       </section>
 
       <Gaps />
-      <p><Link to="/guide">{t('reach_title')}</Link></p>
+      <section className="strip">
+        <div><h2><T k="reach_title" /></h2><p>{t('reach_intro')}</p></div>
+        <Link className="btn second" to="/guide">{t('read_guide')}</Link>
+      </section>
       <Emergency />
     </>
   );
@@ -104,16 +114,28 @@ function Recent() {
   return <section><h2>{t('recent')}</h2><ThreadList threads={data.threads.slice(0, 2)} /></section>;
 }
 
-/** Five gaps, in the five colours of the Doers logo. */
+const ICONS = {
+  1: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.6-4 3.3-6 7-6s6.4 2 7 6" /></>,
+  2: <><path d="M7 3.5h7l4 4v13H7z" /><path d="M10 12h5M10 16h5" /></>,
+  3: <><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)" /><path d="m9.7 9.3 4.6 5.4" /></>,
+  4: <><circle cx="12" cy="12" r="8" /><path d="M12 7.5V12l3 2" /></>,
+  5: <><path d="M12 21c4-4.6 6-8 6-11a6 6 0 0 0-12 0c0 3 2 6.4 6 11z" /><circle cx="12" cy="10" r="2" /></>,
+  6: <path d="M7 4.5h10M7 9h10M7 4.5h3.5a4.5 4.5 0 0 1 0 9H7l7 6.5" />
+};
+
+/** Six gaps: the five colours of the Doers logo, then the site's mint. */
 function Gaps() {
   const { t } = useApp();
   return (
-    <section>
-      <h2>{t('gaps_title')}</h2>
+    <section className="gaps">
+      <h2><T k="gaps_title" /></h2>
       <p>{t('gaps_intro')}</p>
-      <ul className="gaps">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <li key={n} className={`g${n}`}><h3>{t(`gap${n}_t`)}</h3><p>{t(`gap${n}_b`)}</p></li>
+      <ul>
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <li key={n} className={`g${n}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>
+            <h3>{t(`gap${n}_t`)}</h3><p>{t(`gap${n}_b`)}</p>
+          </li>
         ))}
       </ul>
     </section>
@@ -124,17 +146,19 @@ function Reach() {
   const { t } = useApp();
   return (
     <>
-      <section>
-        <h2>{t('reach_title')}</h2>
-        <p>{t('reach_intro')}</p>
-        <ol className="steps">
-          {[1, 2, 3, 4].map((n) => <li key={n}><h3>{t(`step${n}_t`)}</h3><p>{t(`step${n}_b`)}</p></li>)}
-        </ol>
-        <div className="example"><h3>{t('example_title')}</h3><p>{t('example_body')}</p></div>
+      <section className="reach">
+        <div className="example"><div><h3>{t('example_title')}</h3><p>{t('example_body')}</p></div></div>
+        <div>
+          <h2><T k="reach_title" /></h2>
+          <p>{t('reach_intro')}</p>
+          <ol className="steps">
+            {[1, 2, 3, 4].map((n) => <li key={n}><h3>{t(`step${n}_t`)}</h3><p>{t(`step${n}_b`)}</p></li>)}
+          </ol>
+        </div>
       </section>
-      <section>
-        <h2>{t('limits_title')}</h2>
-        <ul className="plain">{[1, 2, 3].map((n) => <li key={n}>{t(`limit${n}`)}</li>)}</ul>
+      <section className="limits">
+        <h2><T k="limits_title" /></h2>
+        <ul className="plain">{[1, 2, 3, 4].map((n) => <li key={n}>{t(`limit${n}`)}</li>)}</ul>
       </section>
     </>
   );
@@ -147,7 +171,7 @@ export function Guide() {
     <>
       <h1>{t('nav_guide')}</h1>
       <Reach />
-      <div className="actions">
+      <div className="actions center">
         <Link className="btn" to="/message">{t('send_message')}</Link>
         <a className="btn second" href={mailto}>{t('send_email')}</a>
       </div>
@@ -170,7 +194,7 @@ export function Welcome() {
   return (
     <>
       {page === 0 ? <Gaps /> : <Reach />}
-      <div className="actions">
+      <div className="actions center">
         {page === 0
           ? <button className="btn" onClick={() => { setPage(1); window.scrollTo(0, 0); }}>{t('next')}</button>
           : <button className="btn" onClick={finish}>{t('guide_done')}</button>}
@@ -218,7 +242,7 @@ export function NewMessage() {
 
   return (
     <>
-      <h1>{t('new_title')}</h1>
+      <h1><T k="new_title" /></h1>
       <Emergency />
       <form onSubmit={submit}>
         <fieldset className="pick">
@@ -320,7 +344,7 @@ export function SignIn() {
   };
   return (
     <>
-      <h1>{t('signin_title')}</h1>
+      <h1><T k="signin_title" /></h1>
       <form className="narrow" onSubmit={submit}>
         <Field label={t('phone')}>{(id) => (
           <input id={id} type="tel" autoComplete="tel-national" value={phone} disabled={!!sent} onChange={(e) => setPhone(e.target.value)} />

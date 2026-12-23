@@ -20,7 +20,7 @@ or by email. **React** in the browser, a **Node.js / Express** API, and
 
 - **Send a message.** Pick a topic, write, sign in with a mobile number. The reply appears under Messages.
 - **Send an email** to `do3rs.and.th1nkers@gmail.com`. Best for reports and prescriptions, since in-app messages are text only. No sign-in needed.
-- **Guide.** How to reach the consultant, what to write, what we cannot do, and the five gaps the consultancy aims to close. New users see it once after signing up; it stays under Guide.
+- **Guide.** How to reach the consultant, what to write, what we cannot do, and the six gaps the consultancy aims to close. New users see it once after signing up; it stays under Guide.
 - **Emergency numbers** (108, 112, 14416) wherever a message is written.
 - **Account.** Edit details, or delete the account and every message with it.
 
@@ -30,6 +30,14 @@ The desk lists every conversation, longest wait first, and is where replies are
 written. It needs `DESK_PASSWORD`. Patients see the sender as "Consultant", never
 a name. Nothing is answered automatically, and **the desk sends no alerts**:
 someone has to open it regularly.
+
+### Look
+
+Mint on deep green with pill buttons; tokens are at the top of
+`client/src/styles.css`. Titles mark their accent words with `*stars*` in
+`strings.js`. Fonts (Hanken Grotesk, Lora, Tiro Devanagari Hindi and Tiro
+Bangla, all under the SIL Open Font License) are served by the app itself, and the Hindi and Bengali
+ones load only when used. The logo and loading screen are fixed by design.
 
 ### Facts to fill in
 
@@ -171,7 +179,7 @@ startup) or a real sender is plugged into `sendCode()` in `server/src/auth.js`.
 npm test
 ```
 
-1. **API tests** (`server/test/`, 18): sign-in, lockout and replay, demo codes off in production, desk access, privacy between patients, conversations, account deletion, and upgrading a version 1 database.
+1. **API tests** (`server/test/`, 19): sign-in, lockout and replay, demo codes off in production, desk access, privacy between patients, conversations, account deletion, and upgrading a version 1 database.
 2. **End to end** (`tests/e2e.mjs`, 15 checks): the built app on a throwaway database in headless Chromium, as a patient and as the consultant, in all three languages and at 320 px wide. Screenshots land in `web/test-results/`.
 
 The second needs Playwright's Chromium: `npx playwright install chromium`.

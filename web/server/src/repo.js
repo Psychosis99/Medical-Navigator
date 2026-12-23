@@ -11,7 +11,7 @@ import crypto from 'node:crypto';
 import { HttpError } from './errors.js';
 
 const PROFILE_KEYS = ['name', 'age', 'city', 'lang', 'onboarded', 'guide_seen'];
-const TOPICS = ['doctor', 'report', 'medicine', 'second', 'prepare', 'other'];
+const TOPICS = ['doctor', 'report', 'medicine', 'cost', 'insurance', 'second', 'prepare', 'other'];
 const MAX_BODY = 4000;
 
 const cleanBody = (input) => {

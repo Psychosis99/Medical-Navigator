@@ -66,7 +66,10 @@ try {
   await p.see('Talk to a medical consultant');
   const mail = decodeURIComponent(await p.page.getByRole('link', { name: 'Send an email' }).getAttribute('href'));
   check('email opens a draft to the consultancy, without signing in', mail.startsWith('mailto:do3rs.and.th1nkers@gmail.com?'));
-  check('nothing about clinics, costs or insurance is left', !/clinics? near|hospital|insurance|₹|estimate/i.test(await p.page.locator('main').innerText()));
+  const home = await p.page.locator('main').innerText();
+  check('costs and insurance are topics to ask about, with no clinic listings or prices',
+    ['What will this cost me?', 'Using my insurance', 'Costs and cover nobody explains'].every((x) => home.includes(x))
+    && !/clinics? near|hospital|₹|estimate/i.test(home));
   await p.shot('home');
 
   await p.click('link', 'What my report means');
@@ -152,6 +155,8 @@ try {
       const rest = (await r.page.locator('main').innerText()).replace(/do3rs\S+/g, '').match(/[A-Za-z]{3,}/g);
       assert.equal(rest, null, `${lang} ${url} still has English: ${rest}`);
     }
+    await r.open('/');
+    await r.shot(`home-${lang.toLowerCase()}`);
     await r.open('/guide');
     await r.shot(`guide-${lang.toLowerCase()}`);
     check(`${lang}: every page translated, nothing overflows`);
@@ -161,6 +166,7 @@ try {
   check('fits a 320px phone');
   await d.open('/');
   await d.shot('home-desktop');
+  assert.ok(await d.fits());
   await d.open('/guide');
   await d.shot('guide');
 

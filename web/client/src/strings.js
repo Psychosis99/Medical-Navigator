@@ -1,4 +1,5 @@
-/** Every string patients see, as [English, Hindi, Bengali]. */
+/** Every string patients see, as [English, Hindi, Bengali].
+    *Starred* words in a title are set in the accent face by <T>; t() drops the stars. */
 export const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['bn', 'বাংলা']];
 
 export const STRINGS = {
@@ -14,18 +15,22 @@ export const STRINGS = {
   nav_guide: ['Guide', 'गाइड', 'নির্দেশিকা'],
   nav_account: ['Account', 'खाता', 'অ্যাকাউন্ট'],
 
-  hero_title: ['Talk to a medical consultant', 'चिकित्सा सलाहकार से बात करें', 'চিকিৎসা পরামর্শদাতার সঙ্গে কথা বলুন'],
+  hero_title: ['Talk to a *medical consultant*', '*चिकित्सा सलाहकार* से बात करें', '*চিকিৎসা পরামর্শদাতার* সঙ্গে কথা বলুন'],
   hero_body: ['Tell us what is worrying you about your health. Our consultant reads it and writes back, in plain words.', 'अपनी सेहत की जो बात आपको परेशान कर रही है, हमें बताएँ। हमारे सलाहकार उसे पढ़कर आसान शब्दों में जवाब देंगे।', 'আপনার স্বাস্থ্য নিয়ে যা চিন্তা হচ্ছে, আমাদের জানান। আমাদের পরামর্শদাতা পড়ে সহজ ভাষায় উত্তর দেবেন।'],
   send_message: ['Send a message', 'संदेश भेजें', 'বার্তা পাঠান'],
   send_email: ['Send an email', 'ईमेल भेजें', 'ইমেল পাঠান'],
-  message_when: ['Best for questions. The reply appears here under Messages.', 'सवालों के लिए बेहतर। जवाब यहीं “संदेश” में मिलेगा।', 'প্রশ্নের জন্য ভালো। উত্তর এখানেই “বার্তা”-য় আসবে।'],
-  email_when: ['Best when you have reports or prescriptions to attach.', 'जब रिपोर्ट या पर्ची साथ भेजनी हो, तब बेहतर।', 'রিপোর্ট বা প্রেসক্রিপশন সঙ্গে পাঠাতে হলে ভালো।'],
-  help_title: ['What you can ask', 'आप क्या पूछ सकते हैं', 'আপনি কী জিজ্ঞাসা করতে পারেন'],
+  email_when: ['Email is best when you have reports or prescriptions to attach.', 'रिपोर्ट या पर्ची साथ भेजनी हो, तो ईमेल बेहतर है।', 'রিপোর্ট বা প্রেসক্রিপশন সঙ্গে পাঠাতে হলে ইমেল ভালো।'],
+  help_title: ['What you *can ask*', 'आप क्या *पूछ सकते हैं*', 'আপনি কী *জিজ্ঞাসা করতে পারেন*'],
+  hero_q: ['My sugar report says 8.4. Should I worry?', 'मेरी शुगर की रिपोर्ट में 8.4 लिखा है। क्या यह चिंता की बात है?', 'আমার সুগারের রিপোর্টে ৮.৪ লেখা। এটা কি চিন্তার?'],
+  hero_a: ['Let us go through it together. Have you had this test before?', 'आइए, साथ में समझते हैं। क्या यह जाँच पहले भी करवाई है?', 'চলুন, একসঙ্গে বুঝে নিই। এই পরীক্ষা কি আগে করিয়েছেন?'],
+  read_guide: ['Read the guide', 'गाइड पढ़ें', 'নির্দেশিকা পড়ুন'],
   recent: ['Your conversations', 'आपकी बातचीत', 'আপনার কথোপকথন'],
 
   topic_doctor: ['Which kind of doctor I need', 'मुझे किस तरह के डॉक्टर को दिखाना चाहिए', 'আমার কোন ধরনের ডাক্তার দরকার'],
   topic_report: ['What my report means', 'मेरी रिपोर्ट का क्या मतलब है', 'আমার রিপোর্টের মানে কী'],
   topic_medicine: ['My medicines or tests', 'मेरी दवाएँ या जाँचें', 'আমার ওষুধ বা পরীক্ষা'],
+  topic_cost: ['What will this cost me?', 'इसमें कितना खर्च आएगा?', 'এতে কত খরচ হবে?'],
+  topic_insurance: ['Using my insurance', 'अपने बीमा का इस्तेमाल', 'আমার বিমা ব্যবহার করা'],
   topic_second: ['A second opinion', 'दूसरी राय', 'দ্বিতীয় মতামত'],
   topic_prepare: ['Preparing for a doctor’s visit', 'डॉक्टर से मिलने की तैयारी', 'ডাক্তার দেখানোর প্রস্তুতি'],
   topic_other: ['Something else', 'कुछ और', 'অন্য কিছু'],
@@ -35,7 +40,7 @@ export const STRINGS = {
   fact_replyTime: ['Replies', 'जवाब', 'উত্তর'],
   fact_fee: ['Fee', 'फ़ीस', 'ফি'],
 
-  gaps_title: ['The gaps we aim to close', 'हम कौन-सी कमियाँ दूर करना चाहते हैं', 'যে ফাঁকগুলো আমরা পূরণ করতে চাই'],
+  gaps_title: ['The *gaps* we aim to close', 'हम कौन-सी *कमियाँ* दूर करना चाहते हैं', 'যে *ফাঁকগুলো* আমরা পূরণ করতে চাই'],
   gaps_intro: ['Good doctors are out there. What people often lack is someone to help them make sense of it all.', 'अच्छे डॉक्टर मौजूद हैं। कमी अक्सर ऐसे किसी की होती है जो सब कुछ समझने में मदद करे।', 'ভালো ডাক্তার আছেন। অভাব অনেক সময় এমন কারও, যিনি সবটা বুঝতে সাহায্য করবেন।'],
   gap1_t: ['Not knowing which doctor to see', 'पता न होना कि किस डॉक्टर को दिखाएँ', 'কোন ডাক্তার দেখাবেন, না জানা'],
   gap1_b: ['People lose time and fees going to the wrong specialist. We help you work out what kind of doctor you need.', 'गलत विशेषज्ञ के पास जाने में समय और पैसा जाता है। हम यह समझने में मदद करते हैं कि आपको किस तरह के डॉक्टर की ज़रूरत है।', 'ভুল বিশেষজ্ঞের কাছে গিয়ে সময় ও টাকা নষ্ট হয়। আপনার কোন ধরনের ডাক্তার দরকার, তা বুঝতে আমরা সাহায্য করি।'],
@@ -47,8 +52,10 @@ export const STRINGS = {
   gap4_b: ['A clinic visit can be over in minutes. Here you can write as much as you need, and ask again.', 'क्लिनिक में कुछ ही मिनट मिलते हैं। यहाँ जितना ज़रूरी हो उतना लिखें, और दोबारा पूछें।', 'ক্লিনিকে কয়েক মিনিটেই দেখা শেষ হয়ে যায়। এখানে যতটা দরকার লিখুন, আবার জিজ্ঞাসা করুন।'],
   gap5_t: ['Distance and language', 'दूरी और भाषा', 'দূরত্ব ও ভাষা'],
   gap5_b: ['Asking should not take a day’s travel. Write from home, in English, Hindi or Bengali.', 'सवाल पूछने के लिए दिन भर का सफ़र न करना पड़े। घर से लिखें, अंग्रेज़ी, हिन्दी या बांग्ला में।', 'একটা প্রশ্নের জন্য সারাদিনের পথ পাড়ি দিতে হবে কেন? বাড়ি থেকেই লিখুন, ইংরেজি, হিন্দি বা বাংলায়।'],
+  gap6_t: ['Costs and cover nobody explains', 'खर्च और बीमा, जो कोई समझाता नहीं', 'খরচ ও বিমা, যা কেউ বুঝিয়ে বলে না'],
+  gap6_b: ['Bills come as a surprise, and insurance is hard to use. We help you look for a fairer price and know what to ask your insurer.', 'बिल अचानक सामने आता है, और बीमा इस्तेमाल करना मुश्किल लगता है। हम उचित दाम ढूँढने में मदद करते हैं, और बताते हैं कि बीमा कंपनी से क्या पूछें।', 'বিল আসে হঠাৎ, আর বিমা ব্যবহার করা কঠিন লাগে। আমরা ন্যায্য দাম খুঁজতে সাহায্য করি, আর বিমা কোম্পানিকে কী জিজ্ঞাসা করবেন তা বলে দিই।'],
 
-  reach_title: ['How to reach the consultant', 'सलाहकार से कैसे संपर्क करें', 'পরামর্শদাতার সঙ্গে কীভাবে যোগাযোগ করবেন'],
+  reach_title: ['How to *reach the consultant*', '*सलाहकार से* कैसे संपर्क करें', '*পরামর্শদাতার সঙ্গে* কীভাবে যোগাযোগ করবেন'],
   reach_intro: ['There are two ways: a message in this app, or an email.', 'दो तरीके हैं: इस ऐप में संदेश, या ईमेल।', 'দুটি উপায় আছে: এই অ্যাপে বার্তা, অথবা ইমেল।'],
   step1_t: ['Choose message or email', 'संदेश या ईमेल चुनें', 'বার্তা বা ইমেল বেছে নিন'],
   step1_b: ['Messages are for text. Use email if you want to attach a report, prescription or photo.', 'संदेश में सिर्फ़ लिखा जा सकता है। रिपोर्ट, पर्ची या फ़ोटो भेजनी हो तो ईमेल करें।', 'বার্তায় শুধু লেখা যায়। রিপোর্ট, প্রেসক্রিপশন বা ছবি পাঠাতে হলে ইমেল করুন।'],
@@ -60,10 +67,11 @@ export const STRINGS = {
   step4_b: ['Reply in the same conversation, so the consultant can see everything said before.', 'उसी बातचीत में लिखें, ताकि सलाहकार पहले की सारी बातें देख सकें।', 'একই কথোপকথনে লিখুন, যাতে পরামর্শদাতা আগের সব কথা দেখতে পান।'],
   example_title: ['A good first message', 'पहला संदेश ऐसा हो सकता है', 'প্রথম বার্তা এমন হতে পারে'],
   example_body: ['“I am 45. For two weeks I have been very thirsty and tired. My fasting sugar was 142 yesterday. I take a tablet for blood pressure. Which doctor should I see?”', '“मेरी उम्र 45 है। दो हफ़्ते से बहुत प्यास और थकान है। कल खाली पेट शुगर 142 थी। मैं ब्लड प्रेशर की गोली लेती हूँ। मुझे किस डॉक्टर को दिखाना चाहिए?”', '“আমার বয়স ৪৫। দু’সপ্তাহ ধরে খুব তেষ্টা আর ক্লান্তি। কাল খালি পেটে সুগার ছিল ১৪২। আমি প্রেসারের ওষুধ খাই। কোন ডাক্তার দেখাব?”'],
-  limits_title: ['What we cannot do', 'हम क्या नहीं कर सकते', 'আমরা যা পারি না'],
+  limits_title: ['What we *cannot do*', 'हम क्या *नहीं कर सकते*', 'আমরা যা *পারি না*'],
   limit1: ['We cannot handle emergencies. Call 108 or 112.', 'हम आपात स्थिति नहीं सँभाल सकते। 108 या 112 पर कॉल करें।', 'আমরা জরুরি অবস্থা সামলাতে পারি না। 108 বা 112 নম্বরে ফোন করুন।'],
   limit2: ['We cannot examine you through a message, so we may ask you to see a doctor in person.', 'संदेश से आपकी जाँच नहीं हो सकती, इसलिए हम आपको डॉक्टर से मिलने को कह सकते हैं।', 'বার্তার মাধ্যমে আপনাকে পরীক্ষা করা যায় না, তাই আমরা আপনাকে সরাসরি ডাক্তার দেখাতে বলতে পারি।'],
   limit3: ['Do not stop or change a medicine without speaking to the doctor who prescribed it.', 'जिस डॉक्टर ने दवा दी है, उनसे बात किए बिना दवा बंद न करें और न बदलें।', 'যে ডাক্তার ওষুধ দিয়েছেন, তাঁর সঙ্গে কথা না বলে ওষুধ বন্ধ বা বদল করবেন না।'],
+  limit4: ['We cannot promise a price or an insurance claim. The hospital and your insurer decide those.', 'हम किसी दाम या बीमा क्लेम का वादा नहीं कर सकते। यह अस्पताल और बीमा कंपनी तय करते हैं।', 'আমরা কোনো দাম বা বিমার টাকা পাওয়ার নিশ্চয়তা দিতে পারি না। তা হাসপাতাল ও বিমা কোম্পানি ঠিক করে।'],
   next: ['Next', 'आगे', 'পরবর্তী'],
   skip: ['Skip', 'छोड़ें', 'এড়িয়ে যান'],
   guide_done: ['Continue', 'जारी रखें', 'এগিয়ে যান'],
@@ -74,7 +82,7 @@ export const STRINGS = {
   all_emergencies: ['All emergencies', 'हर आपात स्थिति', 'সব জরুরি পরিষেবা'],
   mental: ['Mental health support', 'मानसिक स्वास्थ्य सहायता', 'মানসিক স্বাস্থ্য সহায়তা'],
 
-  new_title: ['Message the consultant', 'सलाहकार को संदेश', 'পরামর্শদাতাকে বার্তা'],
+  new_title: ['Message the *consultant*', '*सलाहकार* को संदेश', '*পরামর্শদাতাকে* বার্তা'],
   new_topic: ['What is it about?', 'यह किस बारे में है?', 'কী বিষয়ে?'],
   new_body: ['Your message', 'आपका संदेश', 'আপনার বার্তা'],
   new_hint: ['What you feel, since when, medicines you take, past illnesses', 'क्या महसूस हो रहा है, कब से, कौन-सी दवाएँ, पुरानी बीमारियाँ', 'কী কষ্ট, কতদিন ধরে, কী ওষুধ খান, আগের অসুখ'],
@@ -94,7 +102,7 @@ export const STRINGS = {
   write_reply: ['Write a message', 'संदेश लिखें', 'বার্তা লিখুন'],
   send: ['Send', 'भेजें', 'পাঠান'],
 
-  signin_title: ['Confirm your phone number', 'अपना फ़ोन नंबर पक्का करें', 'আপনার ফোন নম্বর নিশ্চিত করুন'],
+  signin_title: ['Confirm your *phone number*', 'अपना *फ़ोन नंबर* पक्का करें', 'আপনার *ফোন নম্বর* নিশ্চিত করুন'],
   phone: ['Mobile number', 'मोबाइल नंबर', 'মোবাইল নম্বর'],
   get_code: ['Get a code', 'कोड पाएँ', 'কোড নিন'],
   code: ['4-digit code', '4 अंकों का कोड', '৪ সংখ্যার কোড'],

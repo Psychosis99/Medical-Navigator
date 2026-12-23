@@ -116,6 +116,13 @@ describe('patient and consultant', () => {
   });
   after(() => srv.close());
 
+  test('cost and insurance questions keep their topic', async () => {
+    for (const topic of ['cost', 'insurance']) {
+      const { thread } = (await asha.post('/api/me/threads', { topic, body: 'Can you help?' })).body;
+      assert.equal(thread.topic, topic);
+    }
+  });
+
   test('a message reaches the desk and the reply reaches the patient', async () => {
     const t = (await asha.post('/api/me/threads', { topic: 'report', body: 'HbA1c 8.4, what does it mean?' })).body;
     assert.deepEqual(t.messages.map((m) => m.sender), ['patient'], 'nothing answers automatically');

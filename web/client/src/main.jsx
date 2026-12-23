@@ -6,6 +6,7 @@ import Desk from './desk.jsx';
 import { AppProvider, ErrorNote, useApp } from './lib.jsx';
 import { Account, Guide, Home, Messages, NewMessage, Private, SignIn, Thread, Welcome } from './screens.jsx';
 import { LANGS } from './strings.js';
+import { EMAIL } from './consultant.js';
 import './styles.css';
 
 /** Unchanged since the Android app: logo, name, company line, then a fade. */
@@ -34,6 +35,7 @@ function Shell() {
   const { t, ready, error, load, lang, setLang } = useApp();
   const { pathname } = useLocation();
   const desk = pathname.startsWith('/desk');
+  const wide = ['/', '/guide', '/welcome'].includes(pathname);
   const [minElapsed, setMinElapsed] = useState(false);
   const [splashGone, setSplashGone] = useState(false);
   const leaving = minElapsed && (ready || !!error);
@@ -57,8 +59,9 @@ function Shell() {
             {LANGS.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
           </select>
         )}
+        {desk ? null : <Link className="btn cta" to="/message">{t('send_message')}</Link>}
       </header>
-      <main>
+      <main className={wide ? 'wide' : undefined}>
         {error && !ready ? <><ErrorNote error={error} /><button className="btn" onClick={load}>{t('retry')}</button></> : null}
         {ready ? (
           <Routes>
@@ -76,7 +79,15 @@ function Shell() {
           </Routes>
         ) : null}
       </main>
-      {desk ? null : <footer>{t('company')}</footer>}
+      {desk ? null : (
+        <footer>
+          <div>
+            <img src="/logo.jpg" alt="" width="64" height="64" />
+            <p><strong>{t('app')}</strong><br />{t('company')}</p>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+        </footer>
+      )}
       {splashGone ? null : <Splash leaving={leaving} />}
     </>
   );
