@@ -90,6 +90,11 @@ export function Home() {
             )}
           </div>
           <p className="by-email">{t('email_when')}<br /><span className="email">{EMAIL}</span></p>
+          {facts.length ? (
+            <dl className="facts">
+              {facts.map(([k, v]) => <div key={k}><dt>{t(`fact_${k}`)}</dt><dd>{pick(v)}</dd></div>)}
+            </dl>
+          ) : null}
         </div>
         <div className="art" aria-hidden="true">
           <div className="chat">
@@ -98,11 +103,6 @@ export function Home() {
           </div>
         </div>
       </section>
-      {facts.length ? (
-        <dl className="facts">
-          {facts.map(([k, v]) => <div key={k}><dt>{t(`fact_${k}`)}</dt><dd>{pick(v)}</dd></div>)}
-        </dl>
-      ) : null}
 
       {profile ? <Recent /> : null}
 

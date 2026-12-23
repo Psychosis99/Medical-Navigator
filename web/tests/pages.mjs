@@ -66,6 +66,8 @@ try {
   await page.getByRole('button', { name: 'Copied' }).waitFor();
   check('the address can be copied', await page.evaluate(() => navigator.clipboard.readText()) === 'do3rs.and.th1nkers@gmail.com');
 
+  check('working hours are shown', (await main()).includes('Monday to Saturday, 9 am to 6 pm'));
+
   const words = /send a message|sign in|under messages|open messages|in this app|account/i;
   const text = async () => (await page.locator('body').innerText()).replaceAll('You do not need an account.', '');
   assert.doesNotMatch(await text(), words);

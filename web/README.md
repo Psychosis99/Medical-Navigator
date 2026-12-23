@@ -41,7 +41,7 @@ ones load only when used. The logo and loading screen are fixed by design.
 
 ### Facts to fill in
 
-Qualification, hours, reply time and fee are blank in
+Qualification, reply time and fee are blank, and the hours are provisional, in
 [`client/src/consultant.js`](client/src/consultant.js). Fill them in when they
 are settled; the site shows each line only once it has a value.
 
@@ -200,7 +200,7 @@ npm test
 1. **API tests** (`server/test/`, 19): sign-in, lockout and replay, demo codes off in production, desk access, privacy between patients, conversations, account deletion, and upgrading a version 1 database.
 2. **End to end** (`tests/e2e.mjs`, 15 checks): the built app on a throwaway database in headless Chromium, as a patient and as the consultant, in all three languages and at 320 px wide. Screenshots land in `web/test-results/`.
 
-3. **The Pages site** (`tests/pages.mjs`, 9 checks): the email-only build, served from a subfolder as GitHub does it.
+3. **The Pages site** (`tests/pages.mjs`, 10 checks): the email-only build, served from a subfolder as GitHub does it.
 
 The last two need Playwright's Chromium: `npx playwright install chromium`.
 

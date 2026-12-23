@@ -12,7 +12,11 @@ export const EMAIL = 'do3rs.and.th1nkers@gmail.com';
  */
 export const FACTS = {
   qualification: '', // e.g. 'MBBS, MD (General Medicine), registration no. ...'
-  hours: '',         // e.g. 'Monday to Saturday, 9 am to 6 pm'
+  hours: {
+    en: 'Monday to Saturday, 9 am to 6 pm (India time)',
+    hi: 'सोमवार से शनिवार, सुबह 9 से शाम 6 बजे तक (भारतीय समय)',
+    bn: 'সোমবার থেকে শনিবার, সকাল ৯টা থেকে সন্ধ্যা ৬টা (ভারতীয় সময়)'
+  },
   replyTime: '',     // e.g. 'Usually within one working day'
   fee: ''            // e.g. 'First consultation free'
 };

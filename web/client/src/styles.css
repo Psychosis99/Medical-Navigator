@@ -102,8 +102,9 @@ input:disabled { background: var(--grey); }
 .art .chat > div { max-width: 78%; }
 .art .chat .mine { background: var(--mint); color: #00372b; }
 .art .chat .theirs { background: #fff; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; margin: 0; }
-.facts dt { font-size: .95rem; color: var(--ink-3); }
+.facts { display: grid; gap: 6px; margin: 0; font-size: .95rem; }
+.facts > div { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.facts dt { color: var(--ink-2); }
 .facts dd { margin: 0; font-weight: 600; }
 .ask { gap: 28px; }
 .ask h2, .gaps h2 { text-align: center; }
